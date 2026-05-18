@@ -1,15 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
-import { items, TodoItem } from '../models/todoItem';
+import { items, TodoItem, TodoItemBody, TodoItemParams } from '../models/todoItem';
 
-// TODO: Clean up the use of these things
-
-type TodoItemParams = {
-  id?: string;
-};
-
-type TodoItemBody = {
-  name?: string;
-};
 
 export const createTodoItemAsync = (
   req: Request<{}, {}, TodoItemBody>,
