@@ -1,8 +1,4 @@
-import { TodoItem } from '../../../api/models/todoItem';
-
-type CreateTodoInput = {
-  name: string;
-};
+import { TodoItem, TodoItemBody } from '../../../api/models/todoItem';
 
 const getTodoApiUrl = (baseUrl: string) => `${baseUrl}/api/todo`;
 
@@ -19,7 +15,7 @@ export const getTodoItems = async (baseUrl: string): Promise<TodoItem[]> => {
 
 export const createTodoItem = async (
   baseUrl: string,
-  input: CreateTodoInput
+  input: TodoItemBody
 ): Promise<void> => {
   await fetch(getTodoApiUrl(baseUrl), {
     method: 'POST',

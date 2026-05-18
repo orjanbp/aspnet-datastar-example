@@ -14,14 +14,21 @@
 }
 
 .add-todo-bar__controls {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
   gap: 0.5rem;
-  padding: 0.25rem;
+  padding: 0.75rem;
   border: var(--border-width) solid var(--color-neutral);
   border-radius: var(--radius-field);
   background: var(--color-base-100);
+}
+
+.add-todo-bar__meta-properties {
+  display: flex;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: var(--border-width) solid var(--color-neutral50);
 }
 
 .add-todo-bar__input {
@@ -32,6 +39,28 @@
   font: inherit;
   background: transparent;
   color: inherit;
+}
+
+.add-todo-bar__input-chip {
+  width: fit-content;
+  min-width: 0;
+  border: 1px solid var(--color-neutral);
+  border-radius: calc(var(--radius-field) - 0.2rem);
+  padding: 0.25rem;
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  cursor: pointeR;
+}
+
+.input-text-large {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.add-todo-bar__submit {
+  display: flex;
+  justify-content: flex-end;
 }
 
 .todo-item__input {

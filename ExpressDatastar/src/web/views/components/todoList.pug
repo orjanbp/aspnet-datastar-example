@@ -10,6 +10,9 @@ mixin todoList(items)
           .todo-item__body
             label.todo-item__label
               span.todo-item__label-text= item.name
+              span.todo-item__label-text= item.description
+              span.todo-item__label-text Due: #{item.dueDate}
+              span.todo-item__label-text= item.priorityLabel
           .todo-item__actions
             form(method='post', action=`/todo-form/delete/${item.id}`)
               button.button.button--outline(type='submit') Delete

@@ -1,6 +1,40 @@
 import { Request, Response, NextFunction } from 'express';
 import { items, TodoItem, TodoItemBody, TodoItemParams } from '../models/todoItem';
+import { TodoPriority, todoPriorityLabels } from '../models/todoPriority';
 
+const isValidDate = (value: string): boolean => !Number.isNaN(Date.parse(value));
+
+const isValidPriority = (value: number): value is TodoPriority => value in todoPriorityLabels;
+
+const getValidatedTodoValues = (body: TodoItemBody) => {
+  const name = body.name?.trim();
+  const description = body.description?.trim();
+  const dueDate = body.dueDate?.trim();
+  const priority = Number(body.priority);
+
+  if (!name) {
+    return { error: 'TodoItem name is required' };
+  }
+
+  if (!description) {
+    return { error: 'TodoItem description is required' };
+  }
+
+  if (!dueDate || !isValidDate(dueDate)) {
+    return { error: 'TodoItem dueDate is required' };
+  }
+
+  if (!Number.isInteger(priority) || !isValidPriority(priority)) {
+    return { error: 'TodoItem priority is required' };
+  }
+
+  return {
+    name,
+    description,
+    dueDate,
+    priority,
+  };
+};
 
 export const createTodoItemAsync = (
   req: Request<{}, {}, TodoItemBody>,
@@ -8,14 +42,17 @@ export const createTodoItemAsync = (
   next: NextFunction
 ) => {
   try {
-    const { name } = req.body;
+    const validatedValues = getValidatedTodoValues(req.body);
 
-    if (!name?.trim()) {
-      res.status(400).json({ message: 'TodoItem name is required' });
+    if ('error' in validatedValues) {
+      res.status(400).json({ message: validatedValues.error });
       return;
     }
 
-    const newTodoItem: TodoItem = { id: Date.now().toString(), name: name.trim() };
+    const newTodoItem: TodoItem = {
+      id: Date.now().toString(),
+      ...validatedValues,
+    };
 
     items.push(newTodoItem);
     res.status(201).json(newTodoItem);
@@ -65,15 +102,16 @@ export const updateTodoItemAsync = (
 ) => {
   try {
     const itemId = req.params.id;
-    const { name } = req.body;
 
     if (itemId === null) {
       res.status(400).json({ message: 'Invalid todoItem id' });
       return;
     }
 
-    if (!name?.trim()) {
-      res.status(400).json({ message: 'TodoItem name is required' });
+    const validatedValues = getValidatedTodoValues(req.body);
+
+    if ('error' in validatedValues) {
+      res.status(400).json({ message: validatedValues.error });
       return;
     }
 
@@ -84,7 +122,10 @@ export const updateTodoItemAsync = (
       return;
     }
 
-    items[itemIndex]!.name = name.trim();
+    items[itemIndex] = {
+      ...items[itemIndex]!,
+      ...validatedValues,
+    };
     res.json(items[itemIndex]);
   } catch (error) {
     next(error);
