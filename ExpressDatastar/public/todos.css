@@ -50,7 +50,7 @@
   font: inherit;
   background: transparent;
   color: inherit;
-  cursor: pointeR;
+  cursor: pointer;
 }
 
 .input-text-large {
@@ -129,4 +129,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+.empty-todo-list {
+  padding: 1rem 0rem;
 }

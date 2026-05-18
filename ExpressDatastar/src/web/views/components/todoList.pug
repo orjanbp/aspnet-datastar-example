@@ -2,9 +2,8 @@ mixin todoList(items)
   section.card-container.todo-panel(aria-label='Todo items')
     ul.todo-list
       if !items.length
-        li.todo-item
-          .todo-item__body
-            span.todo-item__label-text No todo items yet.
+        .empty-todo-list
+            span There are no todo items yet. Why not try adding one?
       each item in items
         li.todo-item
           .todo-item__body
