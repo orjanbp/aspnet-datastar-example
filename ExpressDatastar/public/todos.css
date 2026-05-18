@@ -29,7 +29,6 @@
   min-width: 0;
   border: 0;
   border-radius: calc(var(--radius-field) - 0.2rem);
-  padding: 0.6rem 0.75rem;
   font: inherit;
   background: transparent;
   color: inherit;
@@ -46,40 +45,14 @@
   color: inherit;
 }
 
-.add-todo-bar__input:focus-visible,
+.add-todo-bar__controls:focus-within,
 .todo-item__input:focus-visible {
-  outline: 3px solid var(--color-primary);
-  outline-offset: 2px;
+  outline: 3px solid var(--color-primary-transparent);
 }
 
-.add-todo-bar__controls:focus-within {
-  outline: 3px solid var(--color-primary);
-  outline-offset: 2px;
-}
-
+.add-todo-bar__controls:has(button:focus-visible),
 .add-todo-bar__input:focus-visible {
   outline: none;
-}
-
-.add-todo-bar__button {
-  align-self: stretch;
-  padding: 0.6rem 0.95rem;
-  border-radius: calc(var(--radius-field) - 0.2rem);
-  background: transparent;
-  color: var(--color-primary-content);
-}
-
-.add-todo-bar__button:hover {
-  background: rgba(136, 136, 136, 0.08);
-}
-
-.add-todo-bar__button:active {
-  background: rgba(122, 62, 18, 0.14);
-}
-
-.add-todo-bar__button:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 1px;
 }
 
 .todo-status,

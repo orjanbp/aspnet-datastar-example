@@ -14,5 +14,5 @@ block content
       label.add-todo-bar__label(for='todo-name') Add a todo item
       .add-todo-bar__controls
         input#todo-name.add-todo-bar__input(type='text' name='name' placeholder='Plan the next task' autocomplete='off' required='required')
-        button.button.add-todo-bar__button(type='submit') Add todo
+        button.button.button--ghost(type='submit') Add todo
   +todoList(todos)
