@@ -9,18 +9,15 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddRazorPages();
 builder.Services.AddControllers();
 
-// Configure HttpClient for TodoClient to call local API
 builder.Services
     .AddHttpClient<ITodoClient, TodoClient>()
     .ConfigureHttpClient((serviceProvider, client) =>
     {
-        // Use localhost:port for internal API calls
         client.BaseAddress = new Uri("http://localhost:5109");
     });
 
 var app = builder.Build();
 
-// Global exception handling middleware for API errors
 app.UseExceptionHandler(exceptionHandlerApp =>
 {
     exceptionHandlerApp.Run(async context =>

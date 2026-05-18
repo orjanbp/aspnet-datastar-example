@@ -17,7 +17,6 @@ public class TodoModel : PageModel
     public async Task OnGetAsync()
     {
         var todos = await _todoClient.GetTodosAsync();
-        // Sort newest-first (descending by id) to match Express behavior
         Todos = todos.OrderByDescending(t => t.Id).ToList();
     }
 }

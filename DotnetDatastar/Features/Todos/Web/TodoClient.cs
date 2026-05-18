@@ -3,10 +3,6 @@ using System.Net.Http.Json;
 
 namespace DotnetDatastar.Features.Todos.Web;
 
-/// <summary>
-/// Represents a todo item as used by the web layer.
-/// Mirrors Express TodoItem model.
-/// </summary>
 public class TodoItem
 {
     public long Id { get; set; }
@@ -15,26 +11,13 @@ public class TodoItem
 
 public interface ITodoClient
 {
-    /// <summary>
-    /// Fetch all todos from the API.
-    /// </summary>
     Task<List<TodoItem>> GetTodosAsync();
 
-    /// <summary>
-    /// Create a new todo via API.
-    /// </summary>
     Task<TodoItem?> CreateTodoAsync(string name);
 
-    /// <summary>
-    /// Delete a todo via API.
-    /// </summary>
     Task<bool> DeleteTodoAsync(long id);
 }
 
-/// <summary>
-/// Client for calling internal /api/todo endpoints.
-/// Mirrors Express todoClient.ts behavior: defensive parsing, graceful fallback.
-/// </summary>
 public class TodoClient : ITodoClient
 {
     private readonly HttpClient _httpClient;
@@ -63,7 +46,6 @@ public class TodoClient : ITodoClient
                 return [];
             }
 
-            // Defensive parsing and mapping (like Express todoClient)
             return dtos
                 .Where(dto => !string.IsNullOrEmpty(dto.Name))
                 .Select(dto => new TodoItem { Id = dto.Id, Name = dto.Name })

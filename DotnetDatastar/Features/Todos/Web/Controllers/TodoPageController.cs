@@ -3,10 +3,6 @@ using DotnetDatastar.Features.Todos.Web;
 
 namespace DotnetDatastar.Features.Todos.Web.Controllers;
 
-/// <summary>
-/// Web controller for todo page form submissions.
-/// Mirrors Express /todo/create and /todo/delete/:id routes.
-/// </summary>
 [Controller]
 public class TodoPageController : Controller
 {
@@ -19,9 +15,6 @@ public class TodoPageController : Controller
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
-    /// <summary>
-    /// POST /todo/create - Create a new todo and redirect to todo page.
-    /// </summary>
     [HttpPost("/todo/create")]
     public async Task<IActionResult> Create([FromForm] string? name)
     {
@@ -33,9 +26,6 @@ public class TodoPageController : Controller
         return RedirectToPage("/Todo");
     }
 
-    /// <summary>
-    /// POST /todo/delete/{id} - Delete a todo and redirect to todo page.
-    /// </summary>
     [HttpPost("/todo/delete/{id}")]
     public async Task<IActionResult> Delete(long id)
     {

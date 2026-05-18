@@ -4,9 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DotnetDatastar.Features.Todos.Api;
 
-/// <summary>
-/// Minimal API endpoints for /api/todo - mirrors Express API contract.
-/// </summary>
 public static class ApiTodoEndpoints
 {
     public static RouteGroupBuilder MapApiTodoEndpoints(this IEndpointRouteBuilder app)
@@ -68,7 +65,6 @@ public static class ApiTodoEndpoints
             return Results.BadRequest(error);
         }
 
-        // Use Unix timestamp ID like Express (Date.now() equivalent)
         var id = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         var todo = new Todo
         {
