@@ -14,14 +14,14 @@ block content
       label.add-todo-bar__label(for='todo-name') Add a todo item
       .add-todo-bar__controls
         input#todo-name.add-todo-bar__input.input-text-large(type='text' name='name' placeholder='Plan the next task' autocomplete='off' required='required')
-        input#todo-description.add-todo-bar__input(type='text' name='description' placeholder='Short description' autocomplete='off' required='required')
+        input#todo-description.add-todo-bar__input(type='text' name='description' placeholder='Short description' autocomplete='off')
         .add-todo-bar__meta-properties
-          input#todo-due-date.add-todo-bar__input-chip(type='date' name='dueDate' required='required')
+          input#todo-due-date.add-todo-bar__input-chip(type='date' name='dueDate')
           select#todo-priority.add-todo-bar__input-chip(name='priority' required='required')
             option(value='1') Priority 1
             option(value='2') Priority 2
             option(value='3') Priority 3
-            option(value='4') Priority 4
+            option(value='4' selected) Priority 4
       .add-todo-bar__submit
         button.button.button--primary(type='submit') Add todo
   +todoList(todos)

@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { TodoItem, TodoItemBody } from '../../../api/models/todoItem';
-import { todoPriorityLabels } from '../../../api/models/todoPriority';
+import { TodoPriority, todoPriorityLabels } from '../../../api/models/todoPriority';
 import { createTodoItem, deleteTodoItem, getTodoItems } from './todoFormClient';
 
 const getBaseUrl = (req: Request): string => `${req.protocol}://${req.get('host')}`;
@@ -39,13 +39,14 @@ export const createTodoFromFormAndRedirect = async (
     const dueDate = req.body.dueDate?.trim();
     const priority = Number(req.body.priority);
 
-    if (name && description && dueDate && Number.isInteger(priority) && priority in todoPriorityLabels) {
-      await createTodoItem(getBaseUrl(req), {
+    if (name && priority in TodoPriority) {
+      const body: TodoItemBody = {
         name,
         description,
         dueDate,
         priority,
-      });
+      };
+      await createTodoItem(getBaseUrl(req), body);
     }
 
     refreshTodoPage(res);

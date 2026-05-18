@@ -10,18 +10,14 @@ const getValidatedTodoValues = (body: TodoItemBody) => {
   const name = body.name?.trim();
   const description = body.description?.trim();
   const dueDate = body.dueDate?.trim();
-  const priority = Number(body.priority);
+    const priority = Number(body.priority);
 
   if (!name) {
     return { error: 'TodoItem name is required' };
   }
 
-  if (!description) {
-    return { error: 'TodoItem description is required' };
-  }
-
-  if (!dueDate || !isValidDate(dueDate)) {
-    return { error: 'TodoItem dueDate is required' };
+  if (dueDate && !isValidDate(dueDate)) {
+    return { error: 'TodoItem dueDate must be a valid date' };
   }
 
   if (!Number.isInteger(priority) || !isValidPriority(priority)) {
@@ -30,8 +26,8 @@ const getValidatedTodoValues = (body: TodoItemBody) => {
 
   return {
     name,
-    description,
-    dueDate,
+    description: description || '',
+    dueDate: dueDate || '',
     priority,
   };
 };

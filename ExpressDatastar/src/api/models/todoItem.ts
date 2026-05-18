@@ -13,10 +13,10 @@ export type TodoItemParams = {
 };
 
 export type TodoItemBody = {
-  name?: string;
-  description?: string;
-  dueDate?: string;
-  priority?: TodoPriority;
+  name: string;
+  description: string | undefined;
+  dueDate: string | undefined;
+  priority: TodoPriority;
 };
 
 export let items: TodoItem[] = [];
