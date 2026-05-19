@@ -6,11 +6,11 @@ import {
   TodoItemCompletedBody,
   TodoItemParams,
 } from '../models/todoItem';
-import { TodoPriority, todoPriorityLabels } from '../models/todoPriority';
+import { TodoPriority } from '../models/todoPriority';
 
 const isValidDate = (value: string): boolean => !Number.isNaN(Date.parse(value));
 
-const isValidPriority = (value: number): value is TodoPriority => value in todoPriorityLabels;
+const isValidPriority = (value: number): value is TodoPriority => value in TodoPriority;
 
 const parseCompletedValue = (value: unknown): boolean | null => {
   const rawValue = Array.isArray(value) ? value[value.length - 1] : value;

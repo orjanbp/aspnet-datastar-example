@@ -26,7 +26,7 @@ mixin todoList(items, routeBase)
               span.todo-item__description= item.description
             .todo-item__meta
               if item.priority != 4
-                +priorityChip(item.priority, item.priorityLabel)
+                +priorityChip(item.priority)
               if item.dueDate && !item.completed
                 +dueDateChip(item.dueDate)
         .todo-item__actions

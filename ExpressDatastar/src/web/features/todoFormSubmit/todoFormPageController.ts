@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { TodoItem, TodoItemBody } from '../../../api/models/todoItem';
-import { TodoPriority, todoPriorityLabels } from '../../../api/models/todoPriority';
+import { TodoPriority } from '../../../api/models/todoPriority';
 import {
   createTodoItem,
   deleteTodoItem,
@@ -15,18 +15,15 @@ const refreshTodoPage = (res: Response, routePath: string) => {
 };
 
 type TodoPageViewModel = {
-  incompleteTodos: Array<TodoItem & { priorityLabel: string }>;
-  completedTodos: Array<TodoItem & { priorityLabel: string }>;
+  incompleteTodos: Array<TodoItem>;
+  completedTodos: Array<TodoItem>;
   todayDate: string;
 };
 export const renderTodoPage = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const items = await getTodoItems(getBaseUrl(req));
     const todayDate = new Date().toISOString().split('T')[0] ?? '';
-    const todos = items.toReversed().map((item) => ({
-      ...item,
-      priorityLabel: todoPriorityLabels[item.priority], // TODO: this should be done in the UI
-    }));
+    const todos = items.toReversed();
 
     const model: TodoPageViewModel = {
       incompleteTodos: todos.filter((item) => !item.completed),
