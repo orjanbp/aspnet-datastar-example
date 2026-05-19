@@ -33,18 +33,6 @@ type TodoFormSignals = {
     dueDate?: string;
     priority?: number | string;
   };
-  signals?: {
-    todoForm?: {
-      name?: string;
-      description?: string;
-      dueDate?: string;
-      priority?: number | string;
-    };
-  };
-  'todoForm.name'?: string;
-  'todoForm.description'?: string;
-  'todoForm.dueDate'?: string;
-  'todoForm.priority'?: number | string;
 };
 
 const trimStringValue = (value: unknown): string => {
@@ -79,21 +67,11 @@ const parseCompletedValue = (value: string): boolean | null => {
   return null;
 };
 
-const getTodoCreateBodyFromRequest = (body: TodoItemBody | TodoFormSignals): TodoItemBody | null => {
-  const signalBody = body as TodoFormSignals;
-  const legacyBody = body as TodoItemBody;
-  const nestedForm = signalBody.todoForm ?? signalBody.signals?.todoForm;
-
-  const name = trimStringValue(nestedForm?.name ?? signalBody['todoForm.name'] ?? legacyBody.name);
-  const description = trimStringValue(
-    nestedForm?.description ?? signalBody['todoForm.description'] ?? legacyBody.description
-  );
-  const dueDate = trimStringValue(
-    nestedForm?.dueDate ?? signalBody['todoForm.dueDate'] ?? legacyBody.dueDate
-  );
-  const priority = parsePriorityValue(
-    nestedForm?.priority ?? signalBody['todoForm.priority'] ?? legacyBody.priority
-  );
+const getTodoCreateBodyFromRequest = (body: TodoFormSignals): TodoItemBody | null => {
+  const name = trimStringValue(body.todoForm?.name);
+  const description = trimStringValue(body.todoForm?.description);
+  const dueDate = trimStringValue(body.todoForm?.dueDate);
+  const priority = parsePriorityValue(body.todoForm?.priority);
 
   if (!name || !(priority in TodoPriority)) {
     return null;
@@ -147,7 +125,7 @@ export const renderTodoDatastarPage = async (req: Request, res: Response, next: 
 };
 
 export const createTodoFromDatastarSignals = async (
-  req: Request<{}, {}, TodoItemBody | TodoFormSignals>,
+  req: Request<{}, {}, TodoFormSignals>,
   res: Response,
   next: NextFunction
 ) => {
