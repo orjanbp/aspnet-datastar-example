@@ -1,0 +1,15 @@
+<section id="todo-incomplete-region" class="card-container todo-panel" aria-label="Incomplete todo items">
+  <h2 class="todo-group-title">Incomplete</h2>
+  <%- include('./todoListDatastar', { items: incompleteTodos }) %>
+</section>
+<section id="todo-completed-region" class="card-container todo-panel" aria-label="Completed todo items">
+  <% if (completedTodos.length) { %>
+    <details class="todo-completed-group" open>
+      <summary class="todo-completed-group__summary">Completed (<%= completedTodos.length %>)</summary>
+      <%- include('./todoListDatastar', { items: completedTodos }) %>
+    </details>
+  <% } else { %>
+    <h2 class="todo-group-title">Completed</h2>
+    <%- include('./todoListDatastar', { items: completedTodos }) %>
+  <% } %>
+</section>

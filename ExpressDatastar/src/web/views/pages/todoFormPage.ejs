@@ -1,0 +1,22 @@
+<% const pageTitle = 'Form Submit Todo List - Express Datastar'; %>
+<%- include('../layouts/layoutStart', { pageTitle }) %>
+
+<div class="page-content-header">
+  <a class="button button--outline" href="/">Back home</a>
+  <h1>Form Submit Todo List</h1>
+</div>
+<section class="card-container todo-panel" aria-label="Todo form">
+  <%- include('../components/formEvent/todoForm', { todayDate, routeBase: '/todo-form' }) %>
+</section>
+<section class="card-container todo-panel" aria-label="Todo items">
+  <h2 class="todo-group-title">Incomplete</h2>
+  <%- include('../components/formEvent/todoList', { items: incompleteTodos, routeBase: '/todo-form' }) %>
+  <% if (completedTodos.length) { %>
+    <details class="todo-completed-group">
+      <summary class="todo-completed-group__summary">Completed (<%= completedTodos.length %>)</summary>
+      <%- include('../components/formEvent/todoList', { items: completedTodos, routeBase: '/todo-form' }) %>
+    </details>
+  <% } %>
+</section>
+
+<%- include('../layouts/layoutEnd') %>

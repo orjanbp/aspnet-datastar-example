@@ -1,0 +1,48 @@
+<ul class="todo-list">
+  <% if (!items.length) { %>
+    <li class="todo-list__empty">
+      <span>There are no todo items yet. Why not try adding one?</span>
+    </li>
+  <% } %>
+
+  <% items.forEach((item) => { %>
+    <li class="todo-item<%= item.completed ? ' todo-item--completed' : '' %>">
+      <div class="todo-item__main">
+        <form class="todo-item__toggle-form" method="post" action="<%= `${routeBase}/complete/${item.id}` %>">
+          <input type="hidden" name="completed" value="false">
+          <input
+            id="<%= `todo-complete-${item.id}` %>"
+            class="todo-item__checkbox"
+            type="checkbox"
+            name="completed"
+            value="true"
+            <%= item.completed ? 'checked' : '' %>
+            onchange="this.form.submit()"
+          >
+          <label class="sr-only" for="<%= `todo-complete-${item.id}` %>">Mark <%= item.name %> as completed</label>
+        </form>
+
+        <div class="todo-item__content">
+          <span class="todo-item__name"><%= item.name %></span>
+          <% if (item.description) { %>
+            <span class="todo-item__description"><%= item.description %></span>
+          <% } %>
+          <div class="todo-item__meta">
+            <% if (item.priority != 4) { %>
+              <%- include('../shared/priorityChip', { priority: item.priority }) %>
+            <% } %>
+            <% if (item.dueDate && !item.completed) { %>
+              <%- include('../shared/dueDateChip', { dueDate: item.dueDate }) %>
+            <% } %>
+          </div>
+        </div>
+      </div>
+
+      <div class="todo-item__actions">
+        <form method="post" action="<%= `${routeBase}/delete/${item.id}` %>">
+          <button class="button button--ghost" type="submit">Delete</button>
+        </form>
+      </div>
+    </li>
+  <% }) %>
+</ul>

@@ -1,0 +1,10 @@
+<%
+  const labels = {
+    1: 'Priority 1',
+    2: 'Priority 2',
+    3: 'Priority 3',
+    4: 'Priority 4',
+  };
+  const parsedPriority = Number(priority ?? 4);
+%>
+<span class="todo-priority-chip" data-priority="<%= parsedPriority %>"><%= labels[parsedPriority] %></span>

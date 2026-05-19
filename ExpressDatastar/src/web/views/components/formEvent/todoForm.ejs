@@ -1,0 +1,40 @@
+<form class="add-todo-bar" method="post" action="<%= `${routeBase}/create` %>">
+  <label class="add-todo-bar__label" for="todo-name">Add a todo item</label>
+  <div class="add-todo-bar__controls">
+    <input
+      id="todo-name"
+      class="add-todo-bar__input input-text-large"
+      type="text"
+      name="name"
+      placeholder="Task name"
+      autocomplete="off"
+      required
+    >
+    <input
+      id="todo-description"
+      class="add-todo-bar__input"
+      type="text"
+      name="description"
+      placeholder="Short description"
+      autocomplete="off"
+    >
+    <div class="add-todo-bar__meta-properties">
+      <input
+        id="todo-due-date"
+        class="add-todo-bar__input-chip"
+        type="date"
+        name="dueDate"
+        min="<%= todayDate %>"
+      >
+      <select id="todo-priority" class="add-todo-bar__input-chip" name="priority" required>
+        <option value="1">Priority 1</option>
+        <option value="2">Priority 2</option>
+        <option value="3">Priority 3</option>
+        <option value="4" selected>Priority 4</option>
+      </select>
+    </div>
+  </div>
+  <div class="add-todo-bar__submit">
+    <button class="button button--primary" type="submit">Add todo</button>
+  </div>
+</form>

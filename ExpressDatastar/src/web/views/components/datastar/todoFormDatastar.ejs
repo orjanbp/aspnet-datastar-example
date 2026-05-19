@@ -1,0 +1,44 @@
+<form
+  class="add-todo-bar"
+  data-signals="{todoForm: {name: '', description: '', dueDate: '', priority: 4}}"
+  data-on:submit="@post('/todo-datastar/create')"
+>
+  <label class="add-todo-bar__label" for="todo-name-datastar">Add a todo item</label>
+  <div class="add-todo-bar__controls">
+    <input
+      id="todo-name-datastar"
+      class="add-todo-bar__input input-text-large"
+      type="text"
+      placeholder="Task name"
+      autocomplete="off"
+      required
+      data-bind="todoForm.name"
+    >
+    <input
+      id="todo-description-datastar"
+      class="add-todo-bar__input"
+      type="text"
+      placeholder="Short description"
+      autocomplete="off"
+      data-bind="todoForm.description"
+    >
+    <div class="add-todo-bar__meta-properties">
+      <input
+        id="todo-due-date-datastar"
+        class="add-todo-bar__input-chip"
+        type="date"
+        min="<%= todayDate %>"
+        data-bind="todoForm.dueDate"
+      >
+      <select id="todo-priority-datastar" class="add-todo-bar__input-chip" required data-bind="todoForm.priority">
+        <option value="1">Priority 1</option>
+        <option value="2">Priority 2</option>
+        <option value="3">Priority 3</option>
+        <option value="4">Priority 4</option>
+      </select>
+    </div>
+  </div>
+  <div class="add-todo-bar__submit">
+    <button class="button button--primary" type="submit">Add todo</button>
+  </div>
+</form>

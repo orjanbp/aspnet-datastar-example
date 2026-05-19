@@ -1,0 +1,26 @@
+<% const pageTitle = 'Home - Express Datastar'; %>
+<%- include('../layouts/layoutStart', { pageTitle }) %>
+
+<style type="text/css">
+  .home-page-links {
+    display: flex;
+    gap: 1rem;
+  }
+</style>
+
+<div class="page-content-header">
+  <h1>Hello World</h1>
+</div>
+<div class="card-container">
+  <p>This mini-app is an example of using Express with and without Datastar.</p>
+  <p>
+    The goal is to demonstrate rich UI interactions following Hypermedia Driven Application (HDA) principles,
+    in which we handle UI state entirely by patching HTML fragments from the server.
+  </p>
+  <div class="home-page-links">
+    <a role="button" class="button button--primary" href="/todo-form">Todos (Form Submit)</a>
+    <a role="button" class="button button--primary" href="/todo-datastar">Todos (Datastar)</a>
+  </div>
+</div>
+
+<%- include('../layouts/layoutEnd') %>
