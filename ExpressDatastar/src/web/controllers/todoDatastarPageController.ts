@@ -102,7 +102,7 @@ const renderItemGroupsPatch = async (
 ) => {
   const model = await getTodoViewModel(getBaseUrl(req));
   res.type('text/html');
-  res.render('components/datastar/todoDatastarItemGroupsPatch', model);
+  res.render('components/datastar/todoDatastarItemGroups', model);
 };
 
 export const renderTodoDatastarPage = async (req: Request, res: Response, next: NextFunction) => {
