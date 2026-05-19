@@ -1,13 +1,19 @@
 import { Router } from 'express';
-import todoFormRoutes from '../features/todoFormSubmit/todoFormRoutes';
+import {
+	createTodoFromFormAndRedirect,
+	deleteTodoFromFormAndRedirect,
+	renderTodoPage
+} from '../features/todoFormSubmit/todoFormPageController';
 
 const router = Router();
 
 router.get('/', (_req, res) => {
-	res.render('pages/home', {
+	res.render('pages/homePage', {
 	});
 });
 
-router.use('/todo-form', todoFormRoutes);
+router.get('/todo-form', renderTodoPage);
+router.post('/todo-form/create', createTodoFromFormAndRedirect);
+router.post('/todo-form/delete/:id', deleteTodoFromFormAndRedirect);
 
 export default router;

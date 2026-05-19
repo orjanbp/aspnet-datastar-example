@@ -22,7 +22,7 @@ export const renderTodoPage = async (req: Request, res: Response, next: NextFunc
       })),
     };
 
-    res.render('pages/todoForm', model);
+    res.render('pages/todoFormPage', model);
   } catch (error) {
     next(error);
   }
