@@ -14,7 +14,7 @@
 
   <% if (completedTodos.length) { %>
     <div aria-label="Completed todo items">
-      <details class="todo-completed-group">
+      <details class="todo-completed-group" open>
         <summary class="todo-completed-group__summary">Completed (<%= completedTodos.length %>)</summary>
         <%- include('./todoListDatastar', { items: completedTodos }) %>
       </details>

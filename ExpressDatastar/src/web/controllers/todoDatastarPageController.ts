@@ -26,12 +26,10 @@ type TodoCompleteParams = {
 };
 
 type TodoFormSignals = {
-  todoForm?: {
-    name?: string;
-    description?: string;
-    dueDate?: string;
-    priority?: number | string;
-  };
+  name?: string;
+  description?: string;
+  dueDate?: string;
+  priority?: number | string;
 };
 
 const trimStringValue = (value: unknown): string => {
@@ -67,10 +65,10 @@ const parseCompletedValue = (value: string): boolean | null => {
 };
 
 const getTodoCreateBodyFromRequest = (body: TodoFormSignals): TodoItemBody | null => {
-  const name = trimStringValue(body.todoForm?.name);
-  const description = trimStringValue(body.todoForm?.description);
-  const dueDate = trimStringValue(body.todoForm?.dueDate);
-  const priority = parsePriorityValue(body.todoForm?.priority);
+  const name = trimStringValue(body.name);
+  const description = trimStringValue(body.description);
+  const dueDate = trimStringValue(body.dueDate);
+  const priority = parsePriorityValue(body.priority);
 
   if (!name || !(priority in TodoPriority)) {
     return null;
@@ -120,6 +118,8 @@ export const createTodoFromDatastarSignals = async (
   res: Response,
   next: NextFunction
 ) => {
+  console.log(req.body);
+
   try {
     const body = getTodoCreateBodyFromRequest(req.body);
 
