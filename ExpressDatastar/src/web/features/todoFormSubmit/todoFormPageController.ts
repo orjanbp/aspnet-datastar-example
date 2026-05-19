@@ -10,8 +10,8 @@ import {
 
 const getBaseUrl = (req: Request): string => `${req.protocol}://${req.get('host')}`;
 
-const refreshTodoPage = (res: Response) => {
-  res.redirect('/todo-form');
+const refreshTodoPage = (res: Response, routePath: string) => {
+  res.redirect(routePath);
 };
 
 type TodoPageViewModel = {
@@ -61,7 +61,7 @@ export const createTodoFromFormAndRedirect = async (
       await createTodoItem(getBaseUrl(req), body);
     }
 
-    refreshTodoPage(res);
+    refreshTodoPage(res, '/todo-form');
   } catch (error) {
     next(error);
   }
@@ -82,7 +82,7 @@ export const deleteTodoFromFormAndRedirect = async (
       await deleteTodoItem(getBaseUrl(req), todoId);
     }
 
-    refreshTodoPage(res);
+    refreshTodoPage(res, '/todo-form');
   } catch (error) {
     next(error);
   }
@@ -123,8 +123,9 @@ export const setTodoCompletedFromFormAndRedirect = async (
       await setTodoItemCompleted(getBaseUrl(req), todoId, completed);
     }
 
-    refreshTodoPage(res);
+    refreshTodoPage(res, '/todo-form');
   } catch (error) {
     next(error);
   }
 };
+

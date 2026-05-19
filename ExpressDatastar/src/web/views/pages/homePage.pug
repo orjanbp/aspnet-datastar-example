@@ -4,6 +4,12 @@ block append head
   title="Home - Express Datastar"
 
 block content
+  style(type='text/css').
+    .home-page-links {
+      display: flex;
+      gap: 1rem;
+    }
+
   .page-content-header
     h1 Hello World
   div.card-container
@@ -12,5 +18,7 @@ block content
     p
       | The goal is to demonstrate rich UI interactions following Hypermedia Driven Application (HDA) principles,
       | in which we handle UI state entirely by patching HTML fragments from the server.
-    div
+    div.home-page-links
       a(role="button" class="button button--primary" href='/todo-form') Todos (Form Submit)
+      a(role="button" class="button button--primary" href='/todo-datastar') Todos (Datastar)
+

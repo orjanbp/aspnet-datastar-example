@@ -1,5 +1,5 @@
-mixin todoForm(todayDate)
-  form.add-todo-bar(method='post' action='/todo-form/create')
+mixin todoForm(todayDate, routeBase)
+  form.add-todo-bar(method='post' action=`${routeBase}/create`)
     label.add-todo-bar__label(for='todo-name') Add a todo item
     .add-todo-bar__controls
       input#todo-name.add-todo-bar__input.input-text-large(

@@ -1,7 +1,7 @@
 include ./dueDateChip.pug
 include ./priorityChip.pug
 
-mixin todoList(items)
+mixin todoList(items, routeBase)
   ul.todo-list
     if !items.length
       li.todo-list__empty
@@ -9,7 +9,7 @@ mixin todoList(items)
     each item in items
       li.todo-item(class=item.completed ? 'todo-item--completed' : '')
         .todo-item__main
-          form.todo-item__toggle-form(method='post', action=`/todo-form/complete/${item.id}`)
+          form.todo-item__toggle-form(method='post', action=`${routeBase}/complete/${item.id}`)
             input(type='hidden', name='completed', value='false')
             input.todo-item__checkbox(
               id=`todo-complete-${item.id}`
@@ -30,5 +30,5 @@ mixin todoList(items)
               if item.dueDate && !item.completed
                 +dueDateChip(item.dueDate)
         .todo-item__actions
-          form(method='post', action=`/todo-form/delete/${item.id}`)
+          form(method='post', action=`${routeBase}/delete/${item.id}`)
             button.button.button--ghost(type='submit') Delete
