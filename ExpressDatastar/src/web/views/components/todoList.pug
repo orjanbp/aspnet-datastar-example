@@ -1,17 +1,22 @@
+include ./dueDateChip.pug
+include ./priorityChip.pug
+
 mixin todoList(items)
-  section.card-container.todo-panel(aria-label='Todo items')
-    ul.todo-list
-      if !items.length
-        .empty-todo-list
-            span There are no todo items yet. Why not try adding one?
-      each item in items
-        li.todo-item
-          .todo-item__body
-            label.todo-item__label
-              span.todo-item__label-text= item.name
-              span.todo-item__label-text= item.description
-              span.todo-item__label-text Due: #{item.dueDate}
-              span.todo-item__label-text= item.priorityLabel
-          .todo-item__actions
-            form(method='post', action=`/todo-form/delete/${item.id}`)
-              button.button.button--outline(type='submit') Delete
+  ul.todo-list
+    if !items.length
+      li.todo-list__empty
+        span There are no todo items yet. Why not try adding one?
+    each item in items
+      li.todo-item
+        .todo-item__content
+          span.todo-item__name= item.name
+          if item.description
+            span.todo-item__description= item.description
+          .todo-item__meta
+            if item.priority != 4
+              +priorityChip(item.priority, item.priorityLabel)
+            if item.dueDate
+              +dueDateChip(item.dueDate)
+        .todo-item__actions
+          form(method='post', action=`/todo-form/delete/${item.id}`)
+            button.button.button--outline(type='submit') Delete
