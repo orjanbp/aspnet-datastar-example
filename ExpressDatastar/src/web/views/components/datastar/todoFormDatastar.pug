@@ -1,7 +1,7 @@
 mixin todoFormDatastar(todayDate)
   form.add-todo-bar(
-    data-signals="{todoForm: {name: '', description: '', dueDate: '', priority: 4}, creating: false}"
-    data-on:submit="evt.preventDefault(); @post('/todo-datastar/create')"
+    data-signals="{todoForm: {name: '', description: '', dueDate: '', priority: 4}}"
+    data-on:submit="@post('/todo-datastar/create')"
   )
     label.add-todo-bar__label(for='todo-name-datastar') Add a todo item
     .add-todo-bar__controls
@@ -35,6 +35,4 @@ mixin todoFormDatastar(todayDate)
     .add-todo-bar__submit
       button.button.button--primary(
         type='submit'
-        data-indicator:creating
-        data-attr:disabled="$todoForm.name.trim() == ''"
       ) Add todo
