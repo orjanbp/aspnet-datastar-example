@@ -14,7 +14,6 @@ type TodoPageViewModel = {
   incompleteTodos: Array<TodoItem>;
   completedTodos: Array<TodoItem>;
   todayDate: string;
-  statusMessage: string;
 };
 
 type TodoDeleteParams = {
@@ -85,10 +84,7 @@ const getTodoCreateBodyFromRequest = (body: TodoFormSignals): TodoItemBody | nul
   };
 };
 
-const getTodoViewModel = async (
-  baseUrl: string,
-  statusMessage: string = ''
-): Promise<TodoPageViewModel> => {
+const getTodoViewModel = async (baseUrl: string): Promise<TodoPageViewModel> => {
   const items = await getTodoItems(baseUrl);
   const todayDate = new Date().toISOString().split('T')[0] ?? '';
   const todos = items.toReversed();
@@ -97,18 +93,16 @@ const getTodoViewModel = async (
     incompleteTodos: todos.filter((item) => !item.completed),
     completedTodos: todos.filter((item) => item.completed),
     todayDate,
-    statusMessage,
   };
 };
 
-const renderDatastarRegionsPatch = async (
+const renderItemGroupsPatch = async (
   req: Request,
   res: Response,
-  statusMessage: string = ''
 ) => {
-  const model = await getTodoViewModel(getBaseUrl(req), statusMessage);
+  const model = await getTodoViewModel(getBaseUrl(req));
   res.type('text/html');
-  res.render('partials/todoDatastarRegions', model);
+  res.render('components/datastar/todoDatastarItemGroupsPatch', model);
 };
 
 export const renderTodoDatastarPage = async (req: Request, res: Response, next: NextFunction) => {
@@ -131,11 +125,9 @@ export const createTodoFromDatastarSignals = async (
 
     if (body) {
       await createTodoItem(getBaseUrl(req), body);
-      await renderDatastarRegionsPatch(req, res);
-      return;
     }
 
-    await renderDatastarRegionsPatch(req, res, 'Todo name and priority are required.');
+    await renderItemGroupsPatch(req, res);
   } catch (error) {
     next(error);
   }
@@ -151,11 +143,9 @@ export const deleteTodoFromDatastarSignals = async (
 
     if (!!todoId) {
       await deleteTodoItem(getBaseUrl(req), todoId);
-      await renderDatastarRegionsPatch(req, res);
-      return;
     }
 
-    await renderDatastarRegionsPatch(req, res, 'Todo item id is missing.');
+    await renderItemGroupsPatch(req, res);
   } catch (error) {
     next(error);
   }
@@ -172,11 +162,9 @@ export const setTodoCompletedFromDatastarSignals = async (
 
     if (todoId && completed !== null) {
       await setTodoItemCompleted(getBaseUrl(req), todoId, completed);
-      await renderDatastarRegionsPatch(req, res);
-      return;
     }
 
-    await renderDatastarRegionsPatch(req, res, 'Todo completion value is invalid.');
+    await renderItemGroupsPatch(req, res);
   } catch (error) {
     next(error);
   }

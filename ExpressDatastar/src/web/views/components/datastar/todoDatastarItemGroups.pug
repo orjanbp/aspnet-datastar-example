@@ -1,12 +1,6 @@
-include ./todoFormDatastar.pug
 include ./todoListDatastar.pug
 
-mixin todoDatastarRegions(todayDate, incompleteTodos, completedTodos, statusMessage)
-  section#todo-status-region.card-container.todo-panel(aria-live='polite')
-    if statusMessage
-      p= statusMessage
-  section#todo-form-region.card-container.todo-panel(aria-label='Todo form')
-    +todoFormDatastar(todayDate)
+mixin todoDatastarItemGroups(incompleteTodos, completedTodos)
   section#todo-incomplete-region.card-container.todo-panel(aria-label='Incomplete todo items')
     h2.todo-group-title Incomplete
     +todoListDatastar(incompleteTodos)
