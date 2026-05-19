@@ -7,16 +7,28 @@ mixin todoList(items)
       li.todo-list__empty
         span There are no todo items yet. Why not try adding one?
     each item in items
-      li.todo-item
-        .todo-item__content
-          span.todo-item__name= item.name
-          if item.description
-            span.todo-item__description= item.description
-          .todo-item__meta
-            if item.priority != 4
-              +priorityChip(item.priority, item.priorityLabel)
-            if item.dueDate
-              +dueDateChip(item.dueDate)
+      li.todo-item(class=item.completed ? 'todo-item--completed' : '')
+        .todo-item__main
+          form.todo-item__toggle-form(method='post', action=`/todo-form/complete/${item.id}`)
+            input(type='hidden', name='completed', value='false')
+            input.todo-item__checkbox(
+              id=`todo-complete-${item.id}`
+              type='checkbox'
+              name='completed'
+              value='true'
+              checked=item.completed
+              onchange='this.form.submit()'
+            )
+            label.sr-only(for=`todo-complete-${item.id}`) Mark #{item.name} as completed
+          .todo-item__content
+            span.todo-item__name= item.name
+            if item.description
+              span.todo-item__description= item.description
+            .todo-item__meta
+              if item.priority != 4
+                +priorityChip(item.priority, item.priorityLabel)
+              if item.dueDate && !item.completed
+                +dueDateChip(item.dueDate)
         .todo-item__actions
           form(method='post', action=`/todo-form/delete/${item.id}`)
-            button.button.button--outline(type='submit') Delete
+            button.button.button--ghost(type='submit') Delete

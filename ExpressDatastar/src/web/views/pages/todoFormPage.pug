@@ -13,4 +13,9 @@ block content
   section.card-container.todo-panel(aria-label='Todo form')
     +todoForm(todayDate)
   section.card-container.todo-panel(aria-label='Todo items')
-    +todoList(todos)
+    h2.todo-group-title Incomplete
+    +todoList(incompleteTodos)
+    if completedTodos.length
+      details.todo-completed-group
+        summary.todo-completed-group__summary Completed (#{completedTodos.length})
+        +todoList(completedTodos)

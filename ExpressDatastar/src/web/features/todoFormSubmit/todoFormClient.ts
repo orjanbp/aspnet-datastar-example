@@ -31,3 +31,17 @@ export const deleteTodoItem = async (baseUrl: string, id: string): Promise<void>
     method: 'DELETE',
   });
 };
+
+export const setTodoItemCompleted = async (
+  baseUrl: string,
+  id: string,
+  completed: boolean
+): Promise<void> => {
+  await fetch(`${getTodoApiUrl(baseUrl)}/${id}/completed`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ completed }),
+  });
+};

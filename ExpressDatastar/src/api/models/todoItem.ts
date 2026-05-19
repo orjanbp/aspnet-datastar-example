@@ -6,6 +6,7 @@ export interface TodoItem {
   description: string;
   dueDate: string;
   priority: TodoPriority;
+  completed: boolean;
 }
 
 export type TodoItemParams = {
@@ -17,6 +18,10 @@ export type TodoItemBody = {
   description: string | undefined;
   dueDate: string | undefined;
   priority: TodoPriority;
+};
+
+export type TodoItemCompletedBody = {
+  completed: boolean | string | string[];
 };
 
 export let items: TodoItem[] = [];
