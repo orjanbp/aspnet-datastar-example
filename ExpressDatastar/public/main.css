@@ -133,10 +133,10 @@ code {
 }
 
 .page-layout-outer {
-  display: grid;
-  place-items: center;
   min-height: 100vh;
+  padding: 2rem 0;
   width: 100%;
+  box-sizing: border-box;
 }
 
 .page-layout-inner {
