@@ -1,12 +1,12 @@
 import { NextFunction, Request, Response } from 'express';
-import { TodoItem, TodoItemBody } from '../../../api/models/todoItem';
-import { TodoPriority } from '../../../api/models/todoPriority';
+import { TodoItem, TodoItemBody } from '../../api/models/todoItem';
+import { TodoPriority } from '../../api/models/todoPriority';
 import {
   createTodoItem,
   deleteTodoItem,
   getTodoItems,
   setTodoItemCompleted,
-} from './todoFormClient';
+} from '../../api/clients/todoFormClient';
 
 const getBaseUrl = (req: Request): string => `${req.protocol}://${req.get('host')}`;
 

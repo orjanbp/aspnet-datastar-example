@@ -1,4 +1,4 @@
-import { TodoItem, TodoItemBody } from '../../../api/models/todoItem';
+import { TodoItem, TodoItemBody } from '../models/todoItem';
 
 const getTodoApiUrl = (baseUrl: string) => `${baseUrl}/api/todo`;
 

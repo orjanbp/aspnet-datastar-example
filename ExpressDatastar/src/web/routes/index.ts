@@ -4,13 +4,13 @@ import {
 	deleteTodoFromFormAndRedirect,
 	renderTodoPage,
 	setTodoCompletedFromFormAndRedirect,
-} from '../features/todoFormSubmit/todoFormPageController';
+} from '../controllers/todoFormPageController';
 import {
 	createTodoFromDatastarSignals,
 	deleteTodoFromDatastarSignals,
 	renderTodoDatastarPage,
 	setTodoCompletedFromDatastarSignals,
-} from '../features/todoFormSubmit/todoDatastarPageController';
+} from '../controllers/todoDatastarPageController';
 
 const router = Router();
 
