@@ -1,28 +1,4 @@
 mixin priorityChip(priority)
-  todo-priority-chip(data-priority=priority)
-  script.
-    if (!customElements.get('todo-priority-chip')) {
-      customElements.define('todo-priority-chip', class extends HTMLElement {
-        static observedAttributes = ['data-priority'];
-
-        static #labels = {
-          1: 'Priority 1',
-          2: 'Priority 2',
-          3: 'Priority 3',
-          4: 'Priority 4',
-        };
-
-        connectedCallback() { 
-          this.#update(); 
-        }
-
-        attributeChangedCallback() { 
-          this.#update(); 
-        }
-
-        #update() {
-          const p = Number(this.dataset.priority ?? 4);
-          this.textContent = this.constructor.#labels[p] ?? '';
-        }
-      });
-    }
+  - const labels = { 1: 'Priority 1', 2: 'Priority 2', 3: 'Priority 3', 4: 'Priority 4' }
+  - const parsedPriority = Number(priority ?? 4)
+  span.todo-priority-chip(data-priority=parsedPriority)= labels[parsedPriority]

@@ -1,50 +1,17 @@
 mixin dueDateChip(dueDate)
-  todo-due-date-chip(data-due-date=dueDate)
-  script.
-    if (!customElements.get('todo-due-date-chip')) {
-      customElements.define('todo-due-date-chip', class extends HTMLElement {
-        static observedAttributes = ['data-due-date'];
-
-        connectedCallback() {
-          this.#update(); 
-        }
-
-        attributeChangedCallback() { 
-          this.#update(); 
-        }
-
-        #formatDate(date) {
-          const today = new Date();
-          today.setHours(0, 0, 0, 0);
-          const diffDays = Math.round((date - today) / 86400000);
-
-          if (diffDays === 0) {
-            return 'Today';
-          }
-          
-          if (diffDays > 0 && diffDays <= 6) {
-            return date.toLocaleDateString('en-GB', { weekday: 'long' });
-          }
-          
-          if (date.getFullYear() === today.getFullYear()) {
-            return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-          }
-          
-          return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: '2-digit' });
-        }
-
-        #update() {
-          const raw = this.dataset.dueDate;
-          
-          if (!raw) return;
-          
-          const today = new Date();
-          today.setHours(0, 0, 0, 0);
-          
-          const due = new Date(raw);
-
-          this.dataset.overdue = due < today ? 'true' : 'false';
-          this.textContent = `${this.#formatDate(due)}`;
-        }
-      });
-    }
+  if dueDate
+    - const today = new Date(); today.setHours(0, 0, 0, 0)
+    - const due = new Date(dueDate)
+    - const isValidDue = !Number.isNaN(due.getTime())
+    if isValidDue
+      - const diffDays = Math.round((due - today) / 86400000)
+      - let label = ''
+      if diffDays === 0
+        - label = 'Today'
+      else if diffDays > 0 && diffDays <= 6
+        - label = due.toLocaleDateString('en-GB', { weekday: 'long' })
+      else if due.getFullYear() === today.getFullYear()
+        - label = due.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+      else
+        - label = due.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: '2-digit' })
+      span.todo-due-date-chip(data-due-date=dueDate data-overdue=due < today ? 'true' : 'false')= label

@@ -216,8 +216,8 @@
   text-decoration: line-through;
 }
 
-.todo-item--completed todo-due-date-chip,
-.todo-item--completed todo-priority-chip {
+.todo-item--completed .todo-due-date-chip,
+.todo-item--completed .todo-priority-chip {
   opacity: 0.75;
 }
 
@@ -249,8 +249,8 @@
   border: 0;
 }
 
-todo-due-date-chip,
-todo-priority-chip {
+.todo-due-date-chip,
+.todo-priority-chip {
   display: inline-flex;
   align-items: center;
   padding: 0.2rem 0.6rem;
@@ -263,22 +263,22 @@ todo-priority-chip {
   white-space: nowrap;
 }
 
-todo-due-date-chip[data-overdue='true'] {
+.todo-due-date-chip[data-overdue='true'] {
   border-color: var(--color-priority-1);
   color: var(--color-priority-1);
 }
 
-todo-priority-chip[data-priority='1'] {
+.todo-priority-chip[data-priority='1'] {
   border-color: var(--color-priority-1);
   color: var(--color-priority-1);
 }
 
-todo-priority-chip[data-priority='2'] {
+.todo-priority-chip[data-priority='2'] {
   border-color: var(--color-priority-2);
   color: var(--color-priority-2);
 }
 
-todo-priority-chip[data-priority='3'] {
+.todo-priority-chip[data-priority='3'] {
   border-color: var(--color-priority-3);
   color: var(--color-priority-3);
 }
