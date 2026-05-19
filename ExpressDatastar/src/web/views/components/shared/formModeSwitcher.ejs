@@ -1,0 +1,24 @@
+<%
+  const todoFormButtonId = 'todo-form-mode-button';
+  const todoDatastarButtonId = 'todo-datastar-mode-button';
+  const activeModeButtonId = activeButtonId ?? '';
+%>
+
+<nav class="form-mode-switcher" aria-label="Todo mode switcher">
+  <a
+    id="<%= todoFormButtonId %>"
+    class="button button--ghost form-mode-switcher__button<%= activeModeButtonId === todoFormButtonId ? ' form-mode-switcher__button--active' : '' %>"
+    href="/todo-form"
+    <%= activeModeButtonId === todoFormButtonId ? 'aria-current="page"' : '' %>
+  >
+    Todo Form
+  </a>
+  <a
+    id="<%= todoDatastarButtonId %>"
+    class="button button--ghost form-mode-switcher__button<%= activeModeButtonId === todoDatastarButtonId ? ' form-mode-switcher__button--active' : '' %>"
+    href="/todo-datastar"
+    <%= activeModeButtonId === todoDatastarButtonId ? 'aria-current="page"' : '' %>
+  >
+    Todo Datastar
+  </a>
+</nav>

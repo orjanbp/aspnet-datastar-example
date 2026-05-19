@@ -174,7 +174,6 @@ code {
 .page-content-header {
   display: grid;
   gap: 1rem;
-  justify-content: start;
   margin-bottom: 2rem;
 }
 .page-content-header h1 {
