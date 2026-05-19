@@ -1,0 +1,33 @@
+include ../shared/dueDateChip.pug
+include ../shared/priorityChip.pug
+
+mixin todoListDatastar(items)
+  ul.todo-list
+    if !items.length
+      li.todo-list__empty
+        span There are no todo items yet. Why not try adding one?
+    each item in items
+      li.todo-item(class=item.completed ? 'todo-item--completed' : '')
+        .todo-item__main
+          .todo-item__toggle-form
+            input.todo-item__checkbox(
+              id=`todo-complete-datastar-${item.id}`
+              type='checkbox'
+              checked=item.completed
+              data-on:change=`@patch('/todo-datastar/complete/${item.id}/' + (el.checked ? 'true' : 'false'))`
+            )
+            label.sr-only(for=`todo-complete-datastar-${item.id}`) Mark #{item.name} as completed
+          .todo-item__content
+            span.todo-item__name= item.name
+            if item.description
+              span.todo-item__description= item.description
+            .todo-item__meta
+              if item.priority != 4
+                +priorityChip(item.priority, item.priorityLabel)
+              if item.dueDate && !item.completed
+                +dueDateChip(item.dueDate)
+        .todo-item__actions
+          button.button.button--ghost(
+            type='button'
+            data-on:click=`@delete('/todo-datastar/delete/${item.id}')`
+          ) Delete

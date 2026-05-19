@@ -1,7 +1,6 @@
 extends ../layouts/layout.pug
 
-include ../components/todoList.pug
-include ../components/todoForm.pug
+include ../components/datastar/todoDatastarRegions.pug
 
 block append head
   title="Datastar Todo List - Express Datastar"
@@ -10,12 +9,4 @@ block content
   .page-content-header
     a.button.button--outline(href='/') Back home
     h1 Datastar Todo List
-  section.card-container.todo-panel(aria-label='Todo form')
-    +todoForm(todayDate, '/todo-datastar')
-  section.card-container.todo-panel(aria-label='Todo items')
-    h2.todo-group-title Incomplete
-    +todoList(incompleteTodos, '/todo-datastar')
-    if completedTodos.length
-      details.todo-completed-group
-        summary.todo-completed-group__summary Completed (#{completedTodos.length})
-        +todoList(completedTodos, '/todo-datastar')
+  +todoDatastarRegions(todayDate, incompleteTodos, completedTodos, statusMessage)

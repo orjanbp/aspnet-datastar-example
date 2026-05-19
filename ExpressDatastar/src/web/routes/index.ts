@@ -6,10 +6,10 @@ import {
 	setTodoCompletedFromFormAndRedirect,
 } from '../features/todoFormSubmit/todoFormPageController';
 import {
-	createTodoFromDatastarFormAndRedirect,
-	deleteTodoFromDatastarFormAndRedirect,
+	createTodoFromDatastarSignals,
+	deleteTodoFromDatastarSignals,
 	renderTodoDatastarPage,
-	setTodoCompletedFromDatastarFormAndRedirect,
+	setTodoCompletedFromDatastarSignals,
 } from '../features/todoFormSubmit/todoDatastarPageController';
 
 const router = Router();
@@ -25,8 +25,8 @@ router.post('/todo-form/complete/:id', setTodoCompletedFromFormAndRedirect);
 router.post('/todo-form/delete/:id', deleteTodoFromFormAndRedirect);
 
 router.get('/todo-datastar', renderTodoDatastarPage);
-router.post('/todo-datastar/create', createTodoFromDatastarFormAndRedirect);
-router.post('/todo-datastar/complete/:id', setTodoCompletedFromDatastarFormAndRedirect);
-router.post('/todo-datastar/delete/:id', deleteTodoFromDatastarFormAndRedirect);
+router.post('/todo-datastar/create', createTodoFromDatastarSignals);
+router.patch('/todo-datastar/complete/:id/:completed', setTodoCompletedFromDatastarSignals);
+router.delete('/todo-datastar/delete/:id', deleteTodoFromDatastarSignals);
 
 export default router;
