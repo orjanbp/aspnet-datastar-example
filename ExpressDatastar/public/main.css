@@ -126,6 +126,31 @@ a {
   background: rgba(122, 62, 18, 0.08);
 }
 
+.button--back-link {
+  position: relative;
+  background: transparent;
+  color: var(--color-primary);
+  font-weight: normal;
+  padding: 0;
+  border-radius: 0;
+}
+.button--back-link:hover:after,
+.button--back-link:focus-visible:after {
+  content: '';
+  display: inline-block;
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: var(--color-primary);
+  left: 0;
+  bottom: -2px;
+}
+.button--back-link::before {
+  content: '<';
+  display: inline-block;
+  margin-right: 0.5ch;
+}
+
 code {
   padding: 0.1rem 0.35rem;
   border-radius: var(--radius-field);
