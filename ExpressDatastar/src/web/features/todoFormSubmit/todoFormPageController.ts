@@ -11,15 +11,19 @@ const refreshTodoPage = (res: Response) => {
 
 type TodoPageViewModel = {
   todos: Array<TodoItem & { priorityLabel: string }>;
+  todayDate: string;
 };
 export const renderTodoPage = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const items = await getTodoItems(getBaseUrl(req));
+    const todayDate = new Date().toISOString().split('T')[0] ?? "";
+
     const model: TodoPageViewModel = {
       todos: items.toReversed().map((item) => ({
         ...item,
-        priorityLabel: todoPriorityLabels[item.priority],
+        priorityLabel: todoPriorityLabels[item.priority], // TODO: this should be done in the UI
       })),
+    todayDate
     };
 
     res.render('pages/todoFormPage', model);
