@@ -1,15 +1,24 @@
-<section id="todo-incomplete-region" class="card-container todo-panel" aria-label="Incomplete todo items">
-  <h2 class="todo-group-title">Incomplete</h2>
-  <%- include('./todoListDatastar', { items: incompleteTodos }) %>
-</section>
-<section id="todo-completed-region" class="card-container todo-panel" aria-label="Completed todo items">
+ <section id="todo-items-region" class="card-container todo-panel">
+
+  <div aria-label="Incomplete todo items">
+    <% if (!incompleteTodos.length) { %>
+      <div class="todo-list__empty">
+        <span>There are no todo items yet. Why not try adding one?</span>
+      </div>
+    <% } %>
+    <% if (incompleteTodos.length) { %>
+      <h2 class="todo-group-title">Incomplete</h2>
+      <%- include('./todoListDatastar', { items: incompleteTodos }) %>
+    <% } %>
+  </div>
+
   <% if (completedTodos.length) { %>
-    <details class="todo-completed-group" open>
-      <summary class="todo-completed-group__summary">Completed (<%= completedTodos.length %>)</summary>
-      <%- include('./todoListDatastar', { items: completedTodos }) %>
-    </details>
-  <% } else { %>
-    <h2 class="todo-group-title">Completed</h2>
-    <%- include('./todoListDatastar', { items: completedTodos }) %>
+    <div aria-label="Completed todo items">
+      <details class="todo-completed-group">
+        <summary class="todo-completed-group__summary">Completed (<%= completedTodos.length %>)</summary>
+        <%- include('./todoListDatastar', { items: completedTodos }) %>
+      </details>
+    </div>
   <% } %>
+
 </section>

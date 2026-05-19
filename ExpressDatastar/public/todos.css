@@ -1,7 +1,7 @@
 
 .todo-panel {
   display: grid;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .add-todo-bar {
@@ -223,6 +223,7 @@
 
 .todo-group-title {
   margin: 0;
+  margin-bottom: 0.75rem;
   font-size: 1.1rem;
 }
 

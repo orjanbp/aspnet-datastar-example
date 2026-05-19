@@ -1,10 +1,5 @@
 <ul class="todo-list">
-  <% if (!items.length) { %>
-    <li class="todo-list__empty">
-      <span>There are no todo items yet. Why not try adding one?</span>
-    </li>
-  <% } %>
-
+  
   <% items.forEach((item) => { %>
     <li class="todo-item<%= item.completed ? ' todo-item--completed' : '' %>">
       <div class="todo-item__main">
@@ -44,4 +39,5 @@
       </div>
     </li>
   <% }) %>
+  
 </ul>

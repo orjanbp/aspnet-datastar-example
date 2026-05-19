@@ -33,12 +33,6 @@ Use this skill to build or refactor Datastar-driven UI flows where the backend i
 4. Return top-level HTML fragments whose IDs match existing DOM elements.
 5. Recompute view model on the server after each mutation.
 
-Recommended region IDs for todo pages:
-- todo-form-region
-- todo-incomplete-region
-- todo-completed-region
-- todo-status-region
-
 ## Express Controller Patterns
 ### Full page render
 - GET route renders the entire page with initial model.
