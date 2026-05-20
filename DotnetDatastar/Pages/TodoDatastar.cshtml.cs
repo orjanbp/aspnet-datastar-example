@@ -4,9 +4,11 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace DotnetDatastar.Pages;
 
-public class TodoDatastarModel : PageModel
+public class TodoDatastarModel(
+    ITodoPageService todoPageService
+) : PageModel
 {
-    private readonly ITodoPageService _todoPageService;
+    private readonly ITodoPageService _todoPageService = todoPageService ?? throw new ArgumentNullException(nameof(todoPageService));
 
     public TodoPageViewModel TodoPage { get; private set; } = new TodoPageViewModel
     {
@@ -15,13 +17,19 @@ public class TodoDatastarModel : PageModel
         TodayDate = string.Empty
     };
 
-    public TodoDatastarModel(ITodoPageService todoPageService)
+    public FormPageHeaderViewModel FormPageHeader { get; private set; } = new FormPageHeaderViewModel
     {
-        _todoPageService = todoPageService ?? throw new ArgumentNullException(nameof(todoPageService));
-    }
+        PageTitle = string.Empty,
+        ActiveButton = FormModeButton.DatastarMode
+    };
 
     public async Task OnGetAsync()
     {
         TodoPage = await _todoPageService.GetPageViewModelAsync();
+        FormPageHeader = new FormPageHeaderViewModel
+        {
+            PageTitle = "Datastar Todo List",
+            ActiveButton = FormModeButton.DatastarMode
+        };
     }
 }

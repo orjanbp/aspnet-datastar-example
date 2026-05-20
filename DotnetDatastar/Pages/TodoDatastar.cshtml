@@ -5,11 +5,7 @@
 }
 <div class="page-layout-outer">
   <div class="page-layout-inner">
-    <div class="page-content-header">
-      <a class="button button--back-link" href="/">Back home</a>
-      <partial name="../Shared/Components/_FormModeSwitcher.cshtml" model='"todo-datastar-mode-button"' />
-      <h1>Datastar Todo List</h1>
-    </div>
+    <partial name="../Shared/Components/_FormPageHeader.cshtml" model="Model.FormPageHeader" />
 
     <section id="todo-form-region" class="card-container todo-panel" aria-label="Todo form">
       <partial name="../Shared/Components/Datastar/_TodoFormDatastar.cshtml" model="Model.TodoPage.TodayDate" />

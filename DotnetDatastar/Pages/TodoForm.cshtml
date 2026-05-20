@@ -5,11 +5,7 @@
 }
 <div class="page-layout-outer">
   <div class="page-layout-inner">
-    <div class="page-content-header">
-      <a class="button button--back-link" href="/">Back home</a>
-      <partial name="../Shared/Components/_FormModeSwitcher.cshtml" model='"todo-form-mode-button"' />
-      <h1>Form Submit Todo List</h1>
-    </div>
+    <partial name="../Shared/Components/_FormPageHeader.cshtml" model="Model.FormPageHeader" />
 
     <section class="card-container todo-panel" aria-label="Todo form">
       <partial name="../Shared/Components/FormEvent/_TodoFormFormEvent.cshtml" model="Model.TodoPage.TodayDate" />

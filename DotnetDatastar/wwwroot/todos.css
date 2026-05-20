@@ -13,19 +13,13 @@
   width: 100%;
 }
 
-.form-mode-switcher__button {
-  border: var(--border-width) solid var(--color-primary-transparent);
+.form-mode-switcher button {
   border-radius: var(--radius-selector);
 }
 
-.form-mode-switcher__button.button--ghost:hover {
+.form-mode-switcher .button.is-active,
+.form-mode-switcher .button.is-active:hover {
   background: rgba(122, 62, 18, 0.12);
-}
-
-.form-mode-switcher__button--active,
-.form-mode-switcher__button--active.button--ghost:hover {
-  background: rgba(122, 62, 18, 0.14);
-  border-color: var(--color-primary);
 }
 
 .add-todo-bar {
