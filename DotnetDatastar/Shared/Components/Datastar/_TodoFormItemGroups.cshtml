@@ -1,0 +1,16 @@
+@using DotnetDatastar.Features.Todos.Web.Models
+
+@model TodoPageViewModel
+
+<section class="card-container todo-panel" aria-label="Todo items">
+    <h2 class="todo-group-title">Incomplete</h2>
+    <partial name="/Shared/Components/FormEvent/_TodoListFormEvent.cshtml" model="Model.IncompleteTodos" />
+
+    @if (Model.CompletedTodos.Any())
+    {
+        <details class="todo-completed-group">
+            <summary class="todo-completed-group__summary">Completed (@Model.CompletedTodos.Count)</summary>
+            <partial name="/Shared/Components/FormEvent/_TodoListFormEvent.cshtml" model="Model.CompletedTodos" />
+        </details>
+    }
+</section>

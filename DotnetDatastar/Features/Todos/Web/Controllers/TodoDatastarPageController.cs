@@ -43,6 +43,6 @@ public class TodoDatastarPageController : Controller
     {
         var model = await _todoPageService.GetPageViewModelAsync();
         Response.ContentType = "text/html";
-        return PartialView("~/Pages/Shared/_TodoDatastarItemGroups.cshtml", model);
+        return PartialView("~/Shared/Components/Datastar/_TodoDatastarItemGroups.cshtml", model);
     }
 }

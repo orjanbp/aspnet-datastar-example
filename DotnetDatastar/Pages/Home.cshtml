@@ -1,138 +1,23 @@
 @page "/"
 @model HomeModel
 @{
-    Layout = null;
+    Layout = "/Shared/Layout/_Layout.cshtml";
 }
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Express Datastar</title>
-    <style>
-        :root {
-            color-scheme: light dark;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        }
-
-        body {
-            max-width: 42rem;
-            margin: 2rem auto;
-            padding: 0 1rem;
-            line-height: 1.5;
-        }
-
-        main {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        h1 {
-            font-size: 2rem;
-            margin: 0;
-        }
-
-        .intro {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .intro p {
-            margin: 0;
-        }
-
-        .quick-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-
-        code {
-            background: rgba(127, 127, 127, 0.1);
-            padding: 0.25rem 0.5rem;
-            border-radius: 0.25rem;
-            font-family: monospace;
-        }
-
-        .links {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 0.75rem 1rem;
-            background-color: #007acc;
-            color: white;
-            text-decoration: none;
-            border-radius: 0.5rem;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: background-color 0.2s;
-        }
-
-        .button:hover {
-            background-color: #005a9e;
-        }
-
-        .button--ghost {
-            background-color: transparent;
-            color: #007acc;
-            border: 1px solid #007acc;
-        }
-
-        .button--ghost:hover {
-            background-color: rgba(0, 122, 204, 0.1);
-        }
-
-        ul {
-            margin: 0;
-            padding-left: 1.5rem;
-        }
-
-        li {
-            margin: 0.5rem 0;
-        }
-
-        a {
-            color: #007acc;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-    </style>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="~/main.css" asp-append-version="true" />
-</head>
-<body>
-    <main>
-        <div class="intro">
+<div class="page-layout-outer">
+    <div class="page-layout-inner">
+        <div class="page-content-header">
             <h1>Hello World</h1>
-            <p>This application now separates browser-facing pages from JSON API endpoints.</p>
-            <p>Use the mode switch to compare traditional form submit flows with Datastar partial updates.</p>
-            <div class="quick-links">
-                <a class="button" href="/todo-form">Open Form Todo Page</a>
-                <a class="button button--outline" href="/todo-datastar">Open Datastar Todo Page</a>
+        </div>
+        <div class="card-container">
+            <p>This mini-app is an example of using Express with and without Datastar.</p>
+            <p>
+                The goal is to demonstrate rich UI interactions following Hypermedia Driven Application (HDA) principles,
+                in which we handle UI state entirely by patching HTML fragments from the server.
+            </p>
+            <div class="home-page-links">
+                <a role="button" class="button button--primary" href="/todo-form">Todos (Form Submit)</a>
+                <a role="button" class="button button--primary" href="/todo-datastar">Todos (Datastar)</a>
             </div>
         </div>
-
-        <div class="links">
-            <h2>API Documentation</h2>
-            <ul>
-                <li>Browse this page at <a href="/">home</a></li>
-                <li>Fetch all items at <a href="/api/todo">/api/todo</a></li>
-                <li>Use <code>/todo-form</code> for redirect-based updates</li>
-                <li>Use <code>/todo-datastar</code> for Datastar patch updates</li>
-            </ul>
-        </div>
-    </main>
-</body>
-</html>
+    </div>
+</div>

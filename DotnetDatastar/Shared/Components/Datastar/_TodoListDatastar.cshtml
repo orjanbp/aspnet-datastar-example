@@ -1,30 +1,22 @@
+@using DotnetDatastar.Features.Todos.Web.Models
+
 @model IReadOnlyList<TodoViewItem>
 
 <ul class="todo-list">
-  @if (!Model.Any())
-  {
-    <li class="todo-list__empty">
-      <span>There are no todo items yet. Why not try adding one?</span>
-    </li>
-  }
-
   @foreach (var item in Model)
   {
     <li class="todo-item@(item.Completed ? " todo-item--completed" : string.Empty)">
       <div class="todo-item__main">
-        <form class="todo-item__toggle-form" method="post" action="/todo-form/complete/@item.Id">
-          <input type="hidden" name="completed" value="false">
+        <div class="todo-item__toggle-form">
           <input
-            id="todo-complete-@item.Id"
+            id="todo-complete-datastar-@item.Id"
             class="todo-item__checkbox"
             type="checkbox"
-            name="completed"
-            value="true"
             @(item.Completed ? "checked" : string.Empty)
-            onchange="this.form.submit()"
+            data-on:change="@@patch('/todo-datastar/complete/@(item.Id)/' + (el.checked ? 'true' : 'false'))"
           >
-          <label class="sr-only" for="todo-complete-@item.Id">Mark @item.Name as completed</label>
-        </form>
+          <label class="sr-only" for="todo-complete-datastar-@item.Id">Mark @item.Name as completed</label>
+        </div>
 
         <div class="todo-item__content">
           <span class="todo-item__name">@item.Name</span>
@@ -35,20 +27,22 @@
           <div class="todo-item__meta">
             @if (item.Priority != 4)
             {
-              <partial name="_PriorityChip" model="item.Priority" />
+              <partial name="../../Shared/Components/_PriorityChip.cshtml" model="item.Priority" />
             }
             @if (!string.IsNullOrWhiteSpace(item.DueDate) && !item.Completed)
             {
-              <partial name="_DueDateChip" model="item.DueDate" />
+              <partial name="../../Shared/Components/_DueDateChip.cshtml" model="item.DueDate" />
             }
           </div>
         </div>
       </div>
 
       <div class="todo-item__actions">
-        <form method="post" action="/todo-form/delete/@item.Id">
-          <button class="button button--ghost" type="submit">Delete</button>
-        </form>
+        <button
+          class="button button--ghost"
+          type="button"
+          data-on:click="@@delete('/todo-datastar/delete/@(item.Id)')"
+        >Delete</button>
       </div>
     </li>
   }
