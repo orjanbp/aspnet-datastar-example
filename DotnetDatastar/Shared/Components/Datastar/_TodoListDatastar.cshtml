@@ -5,7 +5,7 @@
 <ul class="todo-list">
   @foreach (var item in Model)
   {
-    <li class="todo-item@(item.Completed ? " todo-item--completed" : string.Empty)">
+    <li id="todo-item-@(item.Id)" class="todo-item@(item.Completed ? " todo-item--completed" : string.Empty)">
       <div class="todo-item__main">
         <div class="todo-item__toggle-form">
           <input

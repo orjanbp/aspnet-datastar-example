@@ -1,0 +1,72 @@
+﻿/*
+    All classnames in this file should be defined as "body.use-transitions {actual class name}",
+    so transitions only apply when enabled for preview.
+ */
+
+/* ============================================================
+   Keyframes
+   ============================================================ */
+
+@keyframes vt-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes vt-fade-out {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}
+
+@keyframes vt-slide-in-x {
+    from { opacity: 0; transform: translateX(-16px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes vt-slide-out-x {
+    from { opacity: 1; transform: translateX(0); }
+    to   { opacity: 0; transform: translateX(16px); }
+}
+
+@keyframes vt-slide-in-y {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes vt-slide-out-y {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes vt-scale-in {
+    from { opacity: 0; transform: scale(0.75); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes vt-scale-out {
+    from { opacity: 1; transform: scale(1); }
+    to   { opacity: 0; transform: scale(0.75); }
+}
+
+/* ============================================================
+   Todo item  (li.todo-item)
+   ============================================================ */
+
+body.use-transitions .todo-item {
+    transition: opacity 0.25s ease, transform 0.25s ease;
+
+    @starting-style {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+}
+
+/* Shared rules for any view-transition-name matching todo-item-* */
+::view-transition-old(todo-item-enter) {
+    animation: vt-slide-out-x 0.25s ease forwards;
+}
+
+::view-transition-new(todo-item-enter) {
+    animation: vt-slide-in-x 0.25s ease forwards;
+}
+
+
