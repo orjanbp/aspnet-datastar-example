@@ -127,6 +127,8 @@ a {
 }
 
 .button--back-link {
+  display: block;
+  height: auto;
   position: relative;
   background: transparent;
   color: var(--color-primary);
@@ -172,15 +174,23 @@ code {
 }
 
 .page-content-header {
-  display: grid;
-  gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
   margin-bottom: 2rem;
 }
 .page-content-header h1 {
   margin: 0;
 }
+
+.page-content-header-row {
+  display: grid;
+  grid-template-columns: 1fr min-content 1fr;
+  align-items: center;
+  gap: 1rem;
+}
 .page-content-header .button {
-  width: fit-content;
+  width: max-content;
 }
 
 .card-container {
