@@ -1,10 +1,28 @@
 @model string
+@using System.Globalization
 @{
-  var hasDueDate = DateOnly.TryParse(Model, out var dueDate);
+  var enGB = new CultureInfo("en-GB");
+  var hasDueDate = DateOnly.TryParse(Model, out DateOnly dueDate);
   var isOverdue = hasDueDate && dueDate < DateOnly.FromDateTime(DateTime.Today);
+  
+  var label = "";
+  if (hasDueDate)
+  {
+    var today = DateOnly.FromDateTime(DateTime.Today);
+    var diffDays = (dueDate.ToDateTime(TimeOnly.MinValue).Date - today.ToDateTime(TimeOnly.MinValue).Date).Days;
+
+    label = diffDays switch
+    {
+      0 => "Today",
+      > 0 and <= 6 => dueDate.ToDateTime(TimeOnly.MinValue).ToString("dddd", enGB),
+      _ => dueDate.Year == today.Year 
+        ? dueDate.ToDateTime(TimeOnly.MinValue).ToString("d MMM", enGB)
+        : dueDate.ToDateTime(TimeOnly.MinValue).ToString("d MMM yy", enGB)
+    };
+  }
 }
 
 @if (hasDueDate)
 {
-  <span class="todo-due-date-chip" data-overdue="@(isOverdue ? "true" : "false")">Due @dueDate.ToString("yyyy-MM-dd")</span>
+  <span class="todo-due-date-chip" data-overdue="@(isOverdue ? "true" : "false")">@label</span>
 }
