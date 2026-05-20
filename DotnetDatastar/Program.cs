@@ -1,5 +1,5 @@
 using DotnetDatastar.Features.Todos.Api;
-using DotnetDatastar.Features.Todos.Web;
+using DotnetDatastar.Features.Todos.Web.Services;
 using DotnetDatastar.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -7,14 +7,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<TodoDb>(opt => opt.UseInMemoryDatabase("TodoList"));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddRazorPages();
-builder.Services.AddControllers();
-
-builder.Services
-    .AddHttpClient<ITodoClient, TodoClient>()
-    .ConfigureHttpClient((serviceProvider, client) =>
-    {
-        client.BaseAddress = new Uri("http://localhost:5109");
-    });
+builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<ITodoPageService, TodoPageService>();
 
 var app = builder.Build();
 
@@ -32,6 +26,8 @@ app.UseExceptionHandler(exceptionHandlerApp =>
         await context.Response.WriteAsJsonAsync(response);
     });
 });
+
+app.UseStaticFiles();
 
 app.MapRazorPages();
 app.MapControllers();

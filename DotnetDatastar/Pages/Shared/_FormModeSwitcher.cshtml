@@ -1,0 +1,14 @@
+@model string
+
+<div class="form-mode-switcher" aria-label="Todo interaction mode">
+  <a
+    id="todo-form-mode-button"
+    class="button button--ghost form-mode-switcher__button @(Model == "todo-form-mode-button" ? "form-mode-switcher__button--active" : string.Empty)"
+    href="/todo-form"
+  >Form submit</a>
+  <a
+    id="todo-datastar-mode-button"
+    class="button button--ghost form-mode-switcher__button @(Model == "todo-datastar-mode-button" ? "form-mode-switcher__button--active" : string.Empty)"
+    href="/todo-datastar"
+  >Datastar</a>
+</div>

@@ -1,0 +1,55 @@
+@model IReadOnlyList<TodoViewItem>
+
+<ul class="todo-list">
+  @if (!Model.Any())
+  {
+    <li class="todo-list__empty">
+      <span>There are no todo items yet. Why not try adding one?</span>
+    </li>
+  }
+
+  @foreach (var item in Model)
+  {
+    <li class="todo-item@(item.Completed ? " todo-item--completed" : string.Empty)">
+      <div class="todo-item__main">
+        <form class="todo-item__toggle-form" method="post" action="/todo-form/complete/@item.Id">
+          <input type="hidden" name="completed" value="false">
+          <input
+            id="todo-complete-@item.Id"
+            class="todo-item__checkbox"
+            type="checkbox"
+            name="completed"
+            value="true"
+            @(item.Completed ? "checked" : string.Empty)
+            onchange="this.form.submit()"
+          >
+          <label class="sr-only" for="todo-complete-@item.Id">Mark @item.Name as completed</label>
+        </form>
+
+        <div class="todo-item__content">
+          <span class="todo-item__name">@item.Name</span>
+          @if (!string.IsNullOrWhiteSpace(item.Description))
+          {
+            <span class="todo-item__description">@item.Description</span>
+          }
+          <div class="todo-item__meta">
+            @if (item.Priority != 4)
+            {
+              <partial name="_PriorityChip" model="item.Priority" />
+            }
+            @if (!string.IsNullOrWhiteSpace(item.DueDate) && !item.Completed)
+            {
+              <partial name="_DueDateChip" model="item.DueDate" />
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="todo-item__actions">
+        <form method="post" action="/todo-form/delete/@item.Id">
+          <button class="button button--ghost" type="submit">Delete</button>
+        </form>
+      </div>
+    </li>
+  }
+</ul>

@@ -1,0 +1,10 @@
+@model string
+@{
+  var hasDueDate = DateOnly.TryParse(Model, out var dueDate);
+  var isOverdue = hasDueDate && dueDate < DateOnly.FromDateTime(DateTime.Today);
+}
+
+@if (hasDueDate)
+{
+  <span class="todo-due-date-chip" data-overdue="@(isOverdue ? "true" : "false")">Due @dueDate.ToString("yyyy-MM-dd")</span>
+}

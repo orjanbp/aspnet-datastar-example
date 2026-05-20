@@ -1,0 +1,38 @@
+@page "/todo-datastar"
+@model DotnetDatastar.Pages.TodoDatastarModel
+@{
+    Layout = null;
+}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="~/datastar.js" type="module" asp-append-version="true"></script>
+  <link rel="stylesheet" href="~/main.css" asp-append-version="true" />
+  <link rel="stylesheet" href="~/todos.css" asp-append-version="true" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <title>Datastar Todo List - Dotnet Datastar</title>
+</head>
+<body>
+  <main>
+    <div class="page-layout-outer">
+      <div class="page-layout-inner">
+        <div class="page-content-header">
+          <a class="button button--back-link" href="/">Back home</a>
+          <partial name="_FormModeSwitcher" model='"todo-datastar-mode-button"' />
+          <h1>Datastar Todo List</h1>
+        </div>
+
+        <section id="todo-form-region" class="card-container todo-panel" aria-label="Todo form">
+          <partial name="_TodoFormDatastar" model="Model.TodoPage.TodayDate" />
+        </section>
+
+        <partial name="_TodoDatastarItemGroups" model="Model.TodoPage" />
+      </div>
+    </div>
+  </main>
+</body>
+</html>

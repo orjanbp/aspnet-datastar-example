@@ -34,6 +34,12 @@ public static class ApiTodoEndpoints
             .Produces<TodoDto>()
             .Produces(StatusCodes.Status404NotFound);
 
+        group.MapPatch("/{id}/completed", SetTodoCompletedAsync)
+            .WithName("SetTodoCompleted")
+            .Accepts<SetCompletedTodoRequest>("application/json")
+            .Produces<TodoDto>()
+            .Produces(StatusCodes.Status404NotFound);
+
         return group;
     }
 
@@ -58,6 +64,8 @@ public static class ApiTodoEndpoints
     private static async Task<IResult> CreateTodoAsync(CreateTodoRequest request, TodoDb db)
     {
         var name = request.Name?.Trim();
+        var description = request.Description?.Trim() ?? string.Empty;
+        var dueDateText = request.DueDate?.Trim() ?? string.Empty;
 
         if (string.IsNullOrEmpty(name))
         {
@@ -65,11 +73,27 @@ public static class ApiTodoEndpoints
             return Results.BadRequest(error);
         }
 
+        if (request.Priority is < 1 or > 4)
+        {
+            var error = new ErrorResponse { Message = "TodoItem priority must be between 1 and 4" };
+            return Results.BadRequest(error);
+        }
+
+        if (!TryParseDueDate(dueDateText, out var dueDate))
+        {
+            var error = new ErrorResponse { Message = "TodoItem dueDate must be a valid date" };
+            return Results.BadRequest(error);
+        }
+
         var id = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         var todo = new Todo
         {
             Id = id,
-            Title = name
+            Title = name,
+            Description = description,
+            DueDate = dueDate,
+            Priority = request.Priority,
+            IsDone = false
         };
 
         db.Todos.Add(todo);
@@ -81,10 +105,24 @@ public static class ApiTodoEndpoints
     private static async Task<IResult> UpdateTodoAsync(long id, UpdateTodoRequest request, TodoDb db)
     {
         var name = request.Name?.Trim();
+        var description = request.Description?.Trim() ?? string.Empty;
+        var dueDateText = request.DueDate?.Trim() ?? string.Empty;
 
         if (string.IsNullOrEmpty(name))
         {
             var error = new ErrorResponse { Message = "TodoItem name is required" };
+            return Results.BadRequest(error);
+        }
+
+        if (request.Priority is < 1 or > 4)
+        {
+            var error = new ErrorResponse { Message = "TodoItem priority must be between 1 and 4" };
+            return Results.BadRequest(error);
+        }
+
+        if (!TryParseDueDate(dueDateText, out var dueDate))
+        {
+            var error = new ErrorResponse { Message = "TodoItem dueDate must be a valid date" };
             return Results.BadRequest(error);
         }
 
@@ -95,6 +133,9 @@ public static class ApiTodoEndpoints
         }
 
         todo.Title = name;
+        todo.Description = description;
+        todo.DueDate = dueDate;
+        todo.Priority = request.Priority;
         await db.SaveChangesAsync();
 
         return Results.Ok(MapToDto(todo));
@@ -114,11 +155,47 @@ public static class ApiTodoEndpoints
         return Results.Ok(MapToDto(todo));
     }
 
+    private static async Task<IResult> SetTodoCompletedAsync(long id, SetCompletedTodoRequest request, TodoDb db)
+    {
+        var todo = await db.Todos.FirstOrDefaultAsync(t => t.Id == id);
+        if (todo is null)
+        {
+            return Results.NotFound();
+        }
+
+        todo.IsDone = request.Completed;
+        await db.SaveChangesAsync();
+
+        return Results.Ok(MapToDto(todo));
+    }
+
     private static TodoDto MapToDto(Todo todo) => new TodoDto
     {
         Id = todo.Id,
-        Name = todo.Title
+        Name = todo.Title,
+        Description = todo.Description,
+        DueDate = todo.DueDate?.ToString("yyyy-MM-dd") ?? string.Empty,
+        Priority = todo.Priority,
+        Completed = todo.IsDone
     };
+
+    private static bool TryParseDueDate(string dueDate, out DateOnly? parsedDate)
+    {
+        if (string.IsNullOrWhiteSpace(dueDate))
+        {
+            parsedDate = null;
+            return true;
+        }
+
+        if (DateOnly.TryParse(dueDate, out var date))
+        {
+            parsedDate = date;
+            return true;
+        }
+
+        parsedDate = null;
+        return false;
+    }
 }
 
 public class ErrorResponse

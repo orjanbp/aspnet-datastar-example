@@ -43,6 +43,12 @@
             margin: 0;
         }
 
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
         code {
             background: rgba(127, 127, 127, 0.1);
             padding: 0.25rem 0.5rem;
@@ -101,16 +107,21 @@
             text-decoration: underline;
         }
     </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/main.css" asp-append-version="true" />
 </head>
 <body>
     <main>
         <div class="intro">
             <h1>Hello World</h1>
             <p>This application now separates browser-facing pages from JSON API endpoints.</p>
-            <p>The landing page is served from <code>/</code>, while resource endpoints live under <code>/api</code>.</p>
-            <p>
-                <a class="button" href="/todo">Go to Todos</a>
-            </p>
+            <p>Use the mode switch to compare traditional form submit flows with Datastar partial updates.</p>
+            <div class="quick-links">
+                <a class="button" href="/todo-form">Open Form Todo Page</a>
+                <a class="button button--outline" href="/todo-datastar">Open Datastar Todo Page</a>
+            </div>
         </div>
 
         <div class="links">
@@ -118,7 +129,8 @@
             <ul>
                 <li>Browse this page at <a href="/">home</a></li>
                 <li>Fetch all items at <a href="/api/todo">/api/todo</a></li>
-                <li>Organize future HTML routes under <code>Pages/</code> and API routes in the Minimal API</li>
+                <li>Use <code>/todo-form</code> for redirect-based updates</li>
+                <li>Use <code>/todo-datastar</code> for Datastar patch updates</li>
             </ul>
         </div>
     </main>
