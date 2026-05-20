@@ -19,7 +19,6 @@ public class TodoDatastarModel(
 
     public FormPageHeaderViewModel FormPageHeader { get; private set; } = new FormPageHeaderViewModel
     {
-        PageTitle = string.Empty,
         ActiveButton = FormModeButton.DatastarMode
     };
 
@@ -28,7 +27,6 @@ public class TodoDatastarModel(
         TodoPage = await _todoPageService.GetPageViewModelAsync();
         FormPageHeader = new FormPageHeaderViewModel
         {
-            PageTitle = "Datastar Todo List",
             ActiveButton = FormModeButton.DatastarMode
         };
     }

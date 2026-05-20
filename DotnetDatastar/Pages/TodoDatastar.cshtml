@@ -4,13 +4,14 @@
     Layout = "/Shared/Layout/_Layout.cshtml";
 }
 <div class="page-layout-outer">
+  <partial name="../Shared/Components/_FormPageHeader.cshtml" model="Model.FormPageHeader" />
   <div class="page-layout-inner">
-    <partial name="../Shared/Components/_FormPageHeader.cshtml" model="Model.FormPageHeader" />
-
+    
+    <h1>Datastar Todo List</h1>
     <section id="todo-form-region" class="card-container todo-panel" aria-label="Todo form">
-      <partial name="../Shared/Components/Datastar/_TodoFormDatastar.cshtml" model="Model.TodoPage.TodayDate" />
+      <partial name="../Shared/Components/Datastar/_TodoFormDatastar.cshtml" model="Model.TodoPage.TodayDate"/>
     </section>
 
-    <partial name="../Shared/Components/Datastar/_TodoDatastarItemGroups.cshtml" model="Model.TodoPage" />
+    <partial name="../Shared/Components/Datastar/_TodoDatastarItemGroups.cshtml" model="Model.TodoPage"/>
   </div>
 </div>

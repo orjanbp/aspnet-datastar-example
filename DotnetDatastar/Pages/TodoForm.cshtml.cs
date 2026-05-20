@@ -19,7 +19,6 @@ public class TodoFormModel(
 
     public FormPageHeaderViewModel FormPageHeader { get; private set; } = new FormPageHeaderViewModel
     {
-        PageTitle = string.Empty,
         ActiveButton = FormModeButton.FormMode
     };
 
@@ -28,7 +27,6 @@ public class TodoFormModel(
         TodoPage = await _todoPageService.GetPageViewModelAsync();
         FormPageHeader = new FormPageHeaderViewModel
         {
-            PageTitle = "Form Submit Todo List",
             ActiveButton = FormModeButton.FormMode
         };
     }

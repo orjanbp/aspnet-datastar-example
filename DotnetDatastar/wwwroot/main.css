@@ -173,21 +173,12 @@ code {
   margin: auto;
 }
 
-.page-content-header {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  margin-bottom: 2rem;
-}
-.page-content-header h1 {
-  margin: 0;
-}
-
 .page-content-header-row {
   display: grid;
-  grid-template-columns: 1fr min-content 1fr;
+  grid-template-columns: max-content 1fr max-content;
   align-items: center;
   gap: 1rem;
+  margin-bottom: 2rem;
 }
 .page-content-header .button {
   width: max-content;

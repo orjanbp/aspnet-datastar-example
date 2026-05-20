@@ -4,9 +4,10 @@
     Layout = "/Shared/Layout/_Layout.cshtml";
 }
 <div class="page-layout-outer">
+  <partial name="../Shared/Components/_FormPageHeader.cshtml" model="Model.FormPageHeader" />
   <div class="page-layout-inner">
-    <partial name="../Shared/Components/_FormPageHeader.cshtml" model="Model.FormPageHeader" />
 
+    <h1>Form Submit Todo List</h1>
     <section class="card-container todo-panel" aria-label="Todo form">
       <partial name="../Shared/Components/FormEvent/_TodoFormFormEvent.cshtml" model="Model.TodoPage.TodayDate" />
     </section>

@@ -1,20 +1,41 @@
 ﻿@model DotnetDatastar.Features.Todos.Web.Models.FormPageHeaderViewModel
 @using DotnetDatastar.Features.Todos.Web.Models
 
-<div class="page-content-header">
-  <div class="page-content-header-row">
-    <a class="button button--back-link" href="/">Back home</a>
-    <div class="form-mode-switcher" aria-label="Todo interaction mode">
-      <a
-        id="todo-form-mode-button"
-        class="button button--ghost @(Model.ActiveButton == FormModeButton.FormMode ? "is-active" : string.Empty)"
-        href="/todo-form">Form submit</a>
-      <a
-        id="todo-datastar-mode-button"
-        class="button button--ghost @(Model.ActiveButton == FormModeButton.DatastarMode ? "is-active" : string.Empty)"
-        href="/todo-datastar">Datastar</a>
-    </div>
+<div class="page-content-header-row">
+  <a class="button button--back-link" href="/">Back home</a>
+  <div class="form-mode-switcher" aria-label="Todo interaction mode">
+    <a
+      id="todo-form-mode-button"
+      class="button button--ghost @(Model.ActiveButton == FormModeButton.FormMode ? "is-active" : string.Empty)"
+      href="/todo-form">Form submit</a>
+    <a
+      id="todo-datastar-mode-button"
+      class="button button--ghost @(Model.ActiveButton == FormModeButton.DatastarMode ? "is-active" : string.Empty)"
+      href="/todo-datastar">Datastar</a>
   </div>
-  <h1>@Model.PageTitle</h1>
+  <div class="form-control">
+    <label for="enable-transitions-checkbox">enable transitions</label>
+    <input
+      id="enable-transitions-checkbox"
+      name="enable-transitions"
+      type="checkbox"
+      value="on" />
+  </div>
 </div>
 
+<script>
+  (function () {
+    const checkbox = document.getElementById("enable-transitions-checkbox");
+    if (!checkbox) {
+      return;
+    }
+
+    const applyTransitionsClass = () => {
+      document.body.classList.toggle("use-transitions", checkbox.checked);
+    };
+
+    checkbox.checked = document.body.classList.contains("use-transitions");
+    checkbox.addEventListener("change", applyTransitionsClass);
+    applyTransitionsClass();
+  })();
+</script>
