@@ -153,6 +153,31 @@ a {
   margin-right: 0.5ch;
 }
 
+.toggle-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-field);
+  background: var(--color-base-100);
+}
+
+.toggle-checkbox label {
+  font-size: 0.95rem;
+  line-height: 1.2;
+  color: var(--color-base-content);
+  cursor: pointer;
+}
+
+.toggle-checkbox input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
 code {
   padding: 0.1rem 0.35rem;
   border-radius: var(--radius-field);
@@ -175,7 +200,7 @@ code {
 
 .page-content-header-row {
   display: grid;
-  grid-template-columns: max-content 1fr max-content;
+  grid-template-columns: minmax(max-content, 200px) 1fr minmax(max-content, 200px);
   align-items: center;
   gap: 1rem;
   margin-bottom: 2rem;
