@@ -27,11 +27,11 @@
           <div class="todo-item__meta">
             @if (item.Priority != 4)
             {
-              <partial name="../../Shared/Components/_PriorityChip.cshtml" model="item.Priority" />
+              <partial name="/Shared/Components/_PriorityChip.cshtml" model="item.Priority" />
             }
             @if (!string.IsNullOrWhiteSpace(item.DueDate) && !item.Completed)
             {
-              <partial name="../../Shared/Components/_DueDateChip.cshtml" model="item.DueDate" />
+              <partial name="/Shared/Components/_DueDateChip.cshtml" model="item.DueDate" />
             }
           </div>
         </div>

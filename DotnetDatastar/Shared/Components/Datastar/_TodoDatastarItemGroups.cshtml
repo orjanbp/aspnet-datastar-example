@@ -13,7 +13,7 @@
         @if (Model.IncompleteTodos.Any())
         {
             <h2 class="todo-group-title">Incomplete</h2>
-            <partial name="/Shared/Components/Datastar/_TodoListDatastar.cshtml" model="Model.IncompleteTodos" />
+            <partial name="./_TodoListDatastar.cshtml" model="Model.IncompleteTodos" />
         }
     </div>
 
@@ -22,7 +22,7 @@
         <div aria-label="Completed todo items">
             <details class="todo-completed-group" open>
                 <summary class="todo-completed-group__summary">Completed (@Model.CompletedTodos.Count)</summary>
-                <partial name="/Shared/Components/Datastar/_TodoListDatastar.cshtml" model="Model.CompletedTodos" />
+                <partial name="./_TodoListDatastar.cshtml" model="Model.CompletedTodos" />
             </details>
         </div>
     }

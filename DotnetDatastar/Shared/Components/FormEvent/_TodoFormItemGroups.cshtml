@@ -1,0 +1,29 @@
+@using DotnetDatastar.Features.Todos.Web.Models
+
+@model TodoPageViewModel
+
+<section id="todo-items-region" class="card-container todo-panel">
+    <div aria-label="Incomplete todo items">
+        @if (!Model.IncompleteTodos.Any())
+        {
+            <div class="todo-list__empty">
+                <span>There are no todo items yet. Why not try adding one?</span>
+            </div>
+        }
+        @if (Model.IncompleteTodos.Any())
+        {
+            <h2 class="todo-group-title">Incomplete</h2>
+            <partial name="./_TodoListFormEvent.cshtml" model="Model.IncompleteTodos" />
+        }
+    </div>
+
+    @if (Model.CompletedTodos.Any())
+    {
+        <div aria-label="Completed todo items">
+            <details class="todo-completed-group" open>
+                <summary class="todo-completed-group__summary">Completed (@Model.CompletedTodos.Count)</summary>
+                <partial name="./_TodoListFormEvent.cshtml" model="Model.CompletedTodos" />
+            </details>
+        </div>
+    }
+</section>
