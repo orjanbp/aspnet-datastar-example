@@ -133,6 +133,7 @@ a {
 .button--back-link {
   display: block;
   height: auto;
+  width: fit-content;
   position: relative;
   background: transparent;
   color: var(--color-primary);

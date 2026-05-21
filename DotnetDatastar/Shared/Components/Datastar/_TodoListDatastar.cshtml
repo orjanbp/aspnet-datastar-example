@@ -5,7 +5,7 @@
 <ul class="todo-list">
   @foreach (var item in Model)
   {
-    <li id="todo-item-@(item.Id)" class="todo-item@(item.Completed ? " todo-item--completed" : string.Empty)">
+    <li id="todo-item-@(item.Id)" class="todo-item @(item.Completed ? "todo-item--completed" : string.Empty)">
       <div class="todo-item__main">
         <div class="todo-item__toggle-form">
           <input
@@ -13,7 +13,7 @@
             class="todo-item__checkbox"
             type="checkbox"
             @(item.Completed ? "checked" : string.Empty)
-            data-on:change="@@patch('/todo-datastar/complete/@(item.Id)/' + (el.checked ? 'true' : 'false'))"
+            data-on:change__viewtransition="@@patch('/todo-datastar/complete/@(item.Id)/' + (el.checked ? 'true' : 'false'))"
           >
           <label class="sr-only" for="todo-complete-datastar-@item.Id">Mark @item.Name as completed</label>
         </div>
@@ -41,7 +41,7 @@
         <button
           class="button button--ghost"
           type="button"
-          data-on:click="@@delete('/todo-datastar/delete/@(item.Id)')"
+          data-on:click__viewtransition="@@delete('/todo-datastar/delete/@(item.Id)')"
         >Delete</button>
       </div>
     </li>
