@@ -48,24 +48,34 @@
 }
 
 /* ============================================================
+   Disable default root cross-fade
+   ============================================================ */
+
+::view-transition-group(root) {
+    animation: none;
+}
+
+/* ============================================================
    Todo item  (li.todo-item)
    ============================================================ */
 
 body.use-transitions .todo-item {
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    view-transition-name: match-element;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.25s ease-out, transform 0.25s ease-out;
 
     @starting-style {
         opacity: 0;
-        transform: translateX(-12px);
+        transform: translateY(-12px);
     }
 }
 
-::view-transition-old(todo-item-enter) {
-    animation: vt-slide-out-x 0.25s ease forwards;
+body.use-transitions ::view-transition-old(todo-item) {
+    animation: vt-slide-in-x 1s ease forwards;
 }
 
-::view-transition-new(todo-item-enter) {
-    animation: vt-slide-in-x 0.25s ease forwards;
+body.use-transitions ::view-transition-new(todo-item) {
+    animation: vt-slide-out-x 1s ease forwards;
 }
-
 

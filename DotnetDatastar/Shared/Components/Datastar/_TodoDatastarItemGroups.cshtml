@@ -14,17 +14,25 @@
                 <span>There are no todo items yet. Why not try adding one?</span>
             </div>
         }
-        @if (Model.IncompleteTodos.Any())
+        else
         {
-            <partial name="./_TodoListDatastar.cshtml" model="Model.IncompleteTodos" />
+            <partial name="./_TodoListDatastar.cshtml" model="Model.IncompleteTodos"/>
         }
     </div>
 
     <div id="todo-completed-items-region" aria-label="Completed todo items">
-        @if (hasCompletedTodos)
-        {
-            <h2 class="todo-group-title">Completed (@Model.CompletedTodos.Count)</h2>
-            <partial name="./_TodoListDatastar.cshtml" model="Model.CompletedTodos"/>
-        }
+        <div id="todo-completed-title-region">
+            @if (hasCompletedTodos)
+            {
+                <h2 class="todo-group-title">Completed (@Model.CompletedTodos.Count)</h2>
+            }
+        </div>
+
+        <div id="todo-completed-list-region">
+            @if (hasCompletedTodos)
+            {
+                <partial name="./_TodoListDatastar.cshtml" model="Model.CompletedTodos"/>
+            }
+        </div>
     </div>
 </section>
