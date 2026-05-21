@@ -76,6 +76,10 @@ a {
   color: var(--color-primary);
 }
 
+.hidden {
+  display: none;
+}
+
 .button {
   display: inline-flex;
   align-items: center;

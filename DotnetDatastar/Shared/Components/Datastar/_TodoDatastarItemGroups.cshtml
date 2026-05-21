@@ -2,8 +2,12 @@
 
 @model TodoPageViewModel
 
+@{
+    var hasCompletedTodos = Model.CompletedTodos.Any();
+}
 <section id="todo-items-region" class="card-container todo-panel">
     <div aria-label="Incomplete todo items">
+        <h2 class="todo-group-title">Todos</h2>
         @if (!Model.IncompleteTodos.Any())
         {
             <div class="todo-list__empty">
@@ -12,18 +16,14 @@
         }
         @if (Model.IncompleteTodos.Any())
         {
-            <h2 class="todo-group-title">Incomplete</h2>
             <partial name="./_TodoListDatastar.cshtml" model="Model.IncompleteTodos" />
         }
     </div>
 
-    @if (Model.CompletedTodos.Any())
-    {
-        <div aria-label="Completed todo items">
-            <details class="todo-completed-group" open>
-                <summary class="todo-completed-group__summary">Completed (@Model.CompletedTodos.Count)</summary>
-                <partial name="./_TodoListDatastar.cshtml" model="Model.CompletedTodos" />
-            </details>
-        </div>
-    }
+    <div class="@(!hasCompletedTodos ? "hidden" : "")" aria-label="Completed todo items">
+        <details class="todo-completed-group" open>
+            <summary class="todo-completed-group__summary">Completed (@Model.CompletedTodos.Count)</summary>
+            <partial name="./_TodoListDatastar.cshtml" model="Model.CompletedTodos" />
+        </details>
+    </div>
 </section>
