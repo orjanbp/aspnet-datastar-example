@@ -60,7 +60,6 @@ body.use-transitions .todo-item {
     }
 }
 
-/* Shared rules for any view-transition-name matching todo-item-* */
 ::view-transition-old(todo-item-enter) {
     animation: vt-slide-out-x 0.25s ease forwards;
 }
